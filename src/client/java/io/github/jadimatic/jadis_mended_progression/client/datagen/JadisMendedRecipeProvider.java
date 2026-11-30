@@ -97,10 +97,21 @@ public class JadisMendedRecipeProvider extends FabricRecipeProvider {
 					.unlockedBy(getHasName(Items.AMETHYST_CLUSTER), has(Items.AMETHYST_CLUSTER))
 					.save(output, "amethyst_shards_from_amethyst_cluster");
 
-				shapeless(RecipeCategory.MISC, Items.AMETHYST_CLUSTER, 2)
+				shapeless(RecipeCategory.BUILDING_BLOCKS, Items.AMETHYST_CLUSTER, 2)
 					.requires(Items.AMETHYST_BLOCK)
 					.unlockedBy(getHasName(Items.AMETHYST_BLOCK), has(Items.AMETHYST_BLOCK))
 					.save(output, "amethyst_cluster_from_amethyst_block");
+
+				shapeless(RecipeCategory.BUILDING_BLOCKS, Items.ROOTED_DIRT)
+					.requires(Items.DIRT)
+					.requires(Items.HANGING_ROOTS)
+					.unlockedBy(getHasName(Items.HANGING_ROOTS), has(Items.HANGING_ROOTS))
+					.save(output);
+
+				shapeless(RecipeCategory.BUILDING_BLOCKS, Items.DIRT)
+					.requires(Items.ROOTED_DIRT)
+					.unlockedBy(getHasName(Items.ROOTED_DIRT), has(Items.ROOTED_DIRT))
+					.save(output);
 
 				shaped(RecipeCategory.BUILDING_BLOCKS, Items.END_PORTAL_FRAME)
 					.pattern("P P")

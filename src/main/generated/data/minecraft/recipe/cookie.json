@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cocoa_beans",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "count": 4,
+    "id": "minecraft:cookie"
+  }
+}

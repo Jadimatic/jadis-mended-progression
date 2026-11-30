@@ -14,6 +14,7 @@ import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NonNull;
 
 public class CreeperOuterLayer extends RenderLayer<CreeperRenderState, CreeperModel> {
+	private static final Identifier creeperOuterLayerTexture = Identifier.fromNamespaceAndPath(JadisMendedProgression.MOD_ID, "textures/entity/creeper/creeper_outer_layer.png");
 	private final CreeperModel model;
 	public CreeperOuterLayer(RenderLayerParent renderer, EntityModelSet modelSet) {
 		super(renderer);
@@ -26,6 +27,6 @@ public class CreeperOuterLayer extends RenderLayer<CreeperRenderState, CreeperMo
 
 	@Override
 	public void submit(@NonNull PoseStack poseStack, @NonNull SubmitNodeCollector submitNodeCollector, int lightCoords, @NonNull CreeperRenderState state, float yRot, float xRot) {
-		submitNodeCollector.submitModel(this.model, state, poseStack, RenderTypes.entityTranslucent(Identifier.fromNamespaceAndPath(JadisMendedProgression.MOD_ID, "textures/entity/creeper/creeper_outer_layer.png")), lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+		submitNodeCollector.submitModel(this.model, state, poseStack, RenderTypes.entityTranslucent(creeperOuterLayerTexture), lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
 	}
 }

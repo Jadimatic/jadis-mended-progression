@@ -42,6 +42,50 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 
 
 
+				shapeless(RecipeCategory.FOOD, Items.COOKIE, 4)
+					.requires(Items.COCOA_BEANS)
+					.requires(Items.WHEAT)
+					.unlockedBy(Items.COCOA_BEANS.toString(), has(Items.COCOA_BEANS))
+					.save(output);
+
+				shaped(RecipeCategory.TOOLS, Items.CHAINMAIL_HELMET, 2)
+					.pattern("CCC")
+					.pattern("C C")
+					.define('C', Items.IRON_CHAIN)
+					.unlockedBy(Items.IRON_CHAIN.toString(), has(Items.IRON_CHAIN))
+					.save(output);
+
+				shaped(RecipeCategory.TOOLS, Items.CHAINMAIL_CHESTPLATE, 2)
+					.pattern("C C")
+					.pattern("CCC")
+					.pattern("CCC")
+					.define('C', Items.IRON_CHAIN)
+					.unlockedBy(Items.IRON_CHAIN.toString(), has(Items.IRON_CHAIN))
+					.save(output);
+
+				shaped(RecipeCategory.TOOLS, Items.CHAINMAIL_LEGGINGS, 2)
+					.pattern("CCC")
+					.pattern("C C")
+					.pattern("C C")
+					.define('C', Items.IRON_CHAIN)
+					.unlockedBy(Items.IRON_CHAIN.toString(), has(Items.IRON_CHAIN))
+					.save(output);
+
+				shaped(RecipeCategory.TOOLS, Items.CHAINMAIL_BOOTS, 2)
+					.pattern("C C")
+					.pattern("C C")
+					.define('C', Items.IRON_CHAIN)
+					.unlockedBy(Items.IRON_CHAIN.toString(), has(Items.IRON_CHAIN))
+					.save(output);
+
+				shaped(RecipeCategory.TOOLS, Items.IRON_CHAIN, 2)
+					.pattern(" N ")
+					.pattern(" I ")
+					.pattern(" N ")
+					.define('N', Items.IRON_NUGGET)
+					.define('I', Items.IRON_INGOT)
+					.unlockedBy(Items.IRON_INGOT.toString(), has(Items.IRON_INGOT))
+					.save(output);
 
 				shaped(RecipeCategory.TOOLS, Items.STONE_PICKAXE)
 					.pattern("FFF")

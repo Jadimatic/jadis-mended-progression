@@ -15,6 +15,7 @@
     "world.inventory.AnvilMenuMixin",
     "world.item.ItemStackMixin",
     "world.level.DataPackConfigMixin",
+    "world.level.block.CakeBlockMixin",
     "world.level.block.state.BlockBehaviorMixin",
     "world.level.gamerules.GameRulesMixin"
   ],

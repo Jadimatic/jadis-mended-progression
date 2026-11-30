@@ -10,6 +10,10 @@ import io.github.jadimatic.jadis_mended_progression.references.JadisMendedTags;
 import io.github.jadimatic.jadis_mended_progression.worldgen.gen.JadisMendedWorldGeneration;
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.biome.v1.BiomeModificationContext;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
+import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.advancements.predicates.ItemPredicate;
@@ -24,9 +28,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.util.random.Weighted;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ToolMaterial;
@@ -34,6 +40,9 @@ import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.SpawnData;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -43,6 +52,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
+import java.util.function.BiPredicate;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 import static net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition.randomChance;
 
@@ -144,16 +156,44 @@ public class JadisMendedProgression implements ModInitializer {
 
 			//region Food Effects
 			context.modify(Items.CARROT, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Gives fifteen seconds of night vision.
-				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0), 0.75F)//NOTE: Duration is in ticks, not seconds.
+				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0, false, false), 0.75F)//NOTE: Duration is in ticks, not seconds.
 			).build()));
+			context.modify(Items.SWEET_BERRIES, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Gives fifteen seconds of haste and speed.
+				new ApplyStatusEffectsConsumeEffect(List.of(
+					new MobEffectInstance(MobEffects.HASTE, 300, 0, false, false),
+					new MobEffectInstance(MobEffects.SPEED, 300, 0, false, false)
+				), 0.80F)//Roughly every one in five berries will fail.
+			).build()));
+
+
+
+
 			context.modify(Items.GLOW_BERRIES, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Gives fifteen seconds of the glowing effect.
-				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.GLOWING, 300, 0), 0.90F)
+				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.GLOWING, 300, 0, false, false), 0.90F)
 			).build()));
 			context.modify(Items.BEETROOT, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Regenerates half a heart over three seconds.
-				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0))
+				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0, false, false))
 			).build()));
 			context.modify(Items.BEETROOT_SOUP, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Regenerates three hearts over fifteen seconds.
-				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 300, 0))
+				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 300, 0, false, false))
+			).build()));
+			context.modify(Items.POTATO, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Regenerates three hearts over fifteen seconds.
+				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 300, 0, false, false))
+			).build()));
+			context.modify(Items.PORKCHOP, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Risks the same hunger effect as raw chicken.
+				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0, false, false), 0.3F)
+			).build()));
+			context.modify(Items.BEEF, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Risks the same hunger effect as raw chicken.
+				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0, false, false), 0.3F)
+			).build()));
+			context.modify(Items.RABBIT, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Risks the same hunger effect as raw chicken.
+				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0, false, false), 0.3F)
+			).build()));
+			context.modify(Items.COD, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Risks the same hunger effect as raw chicken.
+				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0, false, false), 0.3F)
+			).build()));
+			context.modify(Items.SALMON, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Risks the same hunger effect as raw chicken.
+				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0, false, false), 0.3F)
 			).build()));
 			//endregion
 
@@ -164,10 +204,26 @@ public class JadisMendedProgression implements ModInitializer {
 		//region Creeper Spawn Biome Bias
 		/*Predicate<BiomeSelectionContext> creeperBiomeBiasPredicate = (
 			biomeSelectionContext) -> biomeSelectionContext.getBiomeKey().equals(Biomes.LUSH_CAVES);
-		Consumer<BiomeModificationContext> testo = (wooba) -> wooba.getMobSpawnSettings().getMobs(1);
+
+
+		Consumer<BiomeModificationContext> entityType = (biomeModificationContext) -> {
+			MobSpawnSettings.SpawnerData woopee = null;
+			for(Weighted<MobSpawnSettings.SpawnerData> spawnData : biomeModificationContext.getMobSpawnSettings().getMobs(MobCategory.MONSTER)){
+				if (spawnData.value().type().equals(EntityTypes.CREEPER)){
+					//Set woopee here
+					woopee = spawnData.value();
+					break;
+				}
+			}
+			if(woopee != null){
+
+				biomeModificationContext.getMobSpawnSettings().removeSpawns(???);
+			}
+			//biomeModificationContext.getMobSpawnSettings().getMobs(MobCategory.MONSTER);
+		};
 
 		BiomeModifications.create(Identifier.fromNamespaceAndPath(JadisMendedProgression.MOD_ID, "lush_cave_creeper_bias"))
-			.add(ModificationPhase.REPLACEMENTS, creeperBiomeBiasPredicate, );*/
+			.add(ModificationPhase.REPLACEMENTS, creeperBiomeBiasPredicate, entityType);*/
 		//endregion
 
 
