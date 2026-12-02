@@ -48,14 +48,14 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 					.unlockedBy(Items.COCOA_BEANS.toString(), has(Items.COCOA_BEANS))
 					.save(output);
 
-				shaped(RecipeCategory.TOOLS, Items.CHAINMAIL_HELMET, 2)
+				shaped(RecipeCategory.TOOLS, Items.CHAINMAIL_HELMET)
 					.pattern("CCC")
 					.pattern("C C")
 					.define('C', Items.IRON_CHAIN)
 					.unlockedBy(Items.IRON_CHAIN.toString(), has(Items.IRON_CHAIN))
 					.save(output);
 
-				shaped(RecipeCategory.TOOLS, Items.CHAINMAIL_CHESTPLATE, 2)
+				shaped(RecipeCategory.TOOLS, Items.CHAINMAIL_CHESTPLATE)
 					.pattern("C C")
 					.pattern("CCC")
 					.pattern("CCC")
@@ -63,7 +63,7 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 					.unlockedBy(Items.IRON_CHAIN.toString(), has(Items.IRON_CHAIN))
 					.save(output);
 
-				shaped(RecipeCategory.TOOLS, Items.CHAINMAIL_LEGGINGS, 2)
+				shaped(RecipeCategory.TOOLS, Items.CHAINMAIL_LEGGINGS)
 					.pattern("CCC")
 					.pattern("C C")
 					.pattern("C C")
@@ -71,7 +71,7 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 					.unlockedBy(Items.IRON_CHAIN.toString(), has(Items.IRON_CHAIN))
 					.save(output);
 
-				shaped(RecipeCategory.TOOLS, Items.CHAINMAIL_BOOTS, 2)
+				shaped(RecipeCategory.TOOLS, Items.CHAINMAIL_BOOTS)
 					.pattern("C C")
 					.pattern("C C")
 					.define('C', Items.IRON_CHAIN)
@@ -157,6 +157,16 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 					.define('C', Items.AMETHYST_CLUSTER)
 					.unlockedBy(getHasName(Items.AMETHYST_CLUSTER), has(Items.AMETHYST_CLUSTER))
 					.save(output);
+
+				shapeless(RecipeCategory.MISC, Items.BOOK, 3)
+					.requires(Items.BOOKSHELF)
+					.unlockedBy(Items.BOOKSHELF.toString(), has(Items.BOOKSHELF))
+					.save(output, "books_from_bookshelf");
+
+				shapeless(RecipeCategory.MISC, Items.BOOKSHELF)
+					.requires(Items.LECTERN)
+					.unlockedBy(Items.LECTERN.toString(), has(Items.LECTERN))
+					.save(output, "bookshelf_from_lectern");
 
 				//region Generate Button Recipes
 				ArrayList<ArrayList<Item>> buttonGenerateList = new ArrayList<>();

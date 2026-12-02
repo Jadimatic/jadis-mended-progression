@@ -2,15 +2,20 @@ package io.github.jadimatic.jadis_mended_progression.mixin.world.item;
 
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import io.github.jadimatic.jadis_mended_progression.JadisMendedProgression;
-import io.github.jadimatic.jadis_mended_progression.item.ItemStackMixinDebug;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.PatchedDataComponentMap;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
@@ -18,7 +23,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 @Debug(export = true)
 @Mixin(ItemStack.class)
@@ -31,6 +38,12 @@ public abstract class ItemStackMixin {
 	@Final
 	private PatchedDataComponentMap components;
 
+	@Shadow
+	public abstract int getDamageValue();
+
+	@Shadow
+	public abstract int getMaxDamage();
+
 	@Unique
 	private boolean shouldBreak() {
 		return JadisMendedProgression.shouldBreak((ItemStack) (Object) this);
@@ -39,7 +52,6 @@ public abstract class ItemStackMixin {
 	//region Stop Tools From Shattering
 	@ModifyArg(method = "applyDamage", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;shrink(I)V"))
 	private int overrideItemDeletion(int amount, @Share("itemStackWasBreakable") LocalBooleanRef itemStackWasBreakable){
-
 
 		itemStackWasBreakable.set(this.shouldBreak());//Save whether the item is in BREAKABLE_ITEMS before potentially deleting it.
 		return JadisMendedProgression.shouldBreak((ItemStack) (Object) this) ? amount : 0;//If shouldBreak is true, the item should be deleted per vanilla logic, otherwise return 0 so it does nothing.
@@ -66,4 +78,35 @@ public abstract class ItemStackMixin {
 		//return ItemStackMixinDebug.makeOnBreakConditionalDebug(instance, t, alreadyBroken, (ItemStack) (Object) this, itemStackWasBreakable);
 	}
 	//endregion
+
+
+	//region Change Item Attributes When Broken
+	@Inject(method = "forEachModifier(Lnet/minecraft/world/entity/EquipmentSlot;Ljava/util/function/BiConsumer;)V", at = @At("HEAD"))
+	private void test(EquipmentSlot slot, BiConsumer<Holder<Attribute>, AttributeModifier> consumer, CallbackInfo ci, @Local(argsOnly = true, name = "consumer") LocalRef<BiConsumer<Holder<Attribute>, AttributeModifier>> consumerRef){
+		BiConsumer<Holder<Attribute>, AttributeModifier> consumerLambda = (attributeHolder, attributeModifier) -> {
+			//Holder<Attribute> otherHolder = Attributes.BLOCK_BREAK_SPEED;
+			if(this.getDamageValue() < this.getMaxDamage()){
+				consumer.accept(attributeHolder, attributeModifier);
+			}
+			else {
+				if(attributeHolder.value().equals(Attributes.BLOCK_BREAK_SPEED.value())){
+					consumer.accept(attributeHolder, new AttributeModifier(attributeModifier.id(), 0, AttributeModifier.Operation.ADD_VALUE));
+
+				}
+				else{
+					consumer.accept(attributeHolder, attributeModifier);
+				}
+			}
+		};
+		consumerRef.set(consumerLambda);
+	}
+
+
+	//endregion
+
+
+
+
+
+
 }

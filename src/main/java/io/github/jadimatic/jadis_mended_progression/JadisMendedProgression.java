@@ -43,6 +43,8 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.SpawnData;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.MobSpawnSettings;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -86,6 +88,14 @@ public class JadisMendedProgression implements ModInitializer {
 				.otherwise(LootItem.lootTableItem(skeletalItem)));// Otherwise, always drop a bone.
 		return LootTable.lootTable().withPool(pool).build();// Create a new loot table with the loot pool.
 	}
+
+	///This is a helper method for a reusable food poisoning effect.<br>
+	///NOTE: The player has a bonus reserve of ??? invisible food pips.
+	public MobEffectInstance FOOD_POISONING(int halfPipsConsumed){ return new MobEffectInstance(MobEffects.HUNGER, 60 * halfPipsConsumed, 12, false, true); }
+
+	//context.modify(Items.SALMON, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Risks the same hunger effect as raw chicken.
+	//				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0, false, false), 0.3F)
+	//			).build()));
 
 	@Override
 	public void onInitialize() {
@@ -164,6 +174,12 @@ public class JadisMendedProgression implements ModInitializer {
 					new MobEffectInstance(MobEffects.SPEED, 300, 0, false, false)
 				), 0.80F)//Roughly every one in five berries will fail.
 			).build()));
+			context.modify(Items.COOKIE, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Gives thirty seconds of haste and speed.
+				new ApplyStatusEffectsConsumeEffect(List.of(
+					new MobEffectInstance(MobEffects.HASTE, 600, 0, false, false),
+					new MobEffectInstance(MobEffects.SPEED, 600, 0, false, false)
+				), 0.90F)//Roughly every one in ten cookies will fail.
+			).build()));
 
 
 
@@ -181,20 +197,25 @@ public class JadisMendedProgression implements ModInitializer {
 				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 300, 0, false, false))
 			).build()));
 			context.modify(Items.PORKCHOP, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Risks the same hunger effect as raw chicken.
-				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0, false, false), 0.3F)
+				new ApplyStatusEffectsConsumeEffect(FOOD_POISONING(6), 0.3F)
 			).build()));
 			context.modify(Items.BEEF, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Risks the same hunger effect as raw chicken.
-				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0, false, false), 0.3F)
+				new ApplyStatusEffectsConsumeEffect(FOOD_POISONING(6), 0.3F)
 			).build()));
 			context.modify(Items.RABBIT, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Risks the same hunger effect as raw chicken.
-				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0, false, false), 0.3F)
+				new ApplyStatusEffectsConsumeEffect(FOOD_POISONING(6), 0.3F)
 			).build()));
 			context.modify(Items.COD, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Risks the same hunger effect as raw chicken.
-				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0, false, false), 0.3F)
+				new ApplyStatusEffectsConsumeEffect(FOOD_POISONING(6), 0.3F)
 			).build()));
 			context.modify(Items.SALMON, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Risks the same hunger effect as raw chicken.
-				new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0, false, false), 0.3F)
+				new ApplyStatusEffectsConsumeEffect(FOOD_POISONING(6), 0.3F)
 			).build()));
+			context.modify(Items.ROTTEN_FLESH, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Risks the same hunger effect as raw chicken.
+				new ApplyStatusEffectsConsumeEffect(FOOD_POISONING(6), 0.8F)
+			).build()));
+
+			//new MobEffectInstance(MobEffects.HUNGER, 600, 0), 0.8F
 			//endregion
 
 
@@ -239,6 +260,43 @@ public class JadisMendedProgression implements ModInitializer {
 				}
 			}
 		});
+
+
+
+
+		//region Modified Block Tables
+		LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
+			// If the loot table is for a chiseled bookshelf, and it is not overridden by a user:
+			if (source.isBuiltin() && Blocks.CHISELED_BOOKSHELF.getLootTable().orElseThrow().equals(key)) {
+				// Create a new loot pool that will hold the bookshelf.
+				LootPool.Builder pool = LootPool.lootPool()
+					// Add the bookshelf...
+					.add(LootItem.lootTableItem(Items.CHISELED_BOOKSHELF));
+				// Add the loot pool to the loot table
+				tableBuilder.withPool(pool);
+			}
+		});
+		//endregion
+
+
+
+
+
+		LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> {
+			// Replace cobblestone drop in stone loot table with stone in the drops.
+			if (holder.is(Blocks.STONE.getLootTable().orElseThrow())) {
+				// Only replace if cobblestone is actually present, so we don't override already modified drops.
+				if (drops.removeIf(stack -> stack.is(Items.COBBLESTONE))) {
+					drops.add(new ItemStack(Items.STONE, 2));
+				}
+			}
+		});
+
+
+
+
+
+
 
 
 
@@ -304,8 +362,7 @@ public class JadisMendedProgression implements ModInitializer {
 		LootTableEvents.REPLACE.register((key, original, source, holder) -> {
 			// If the loot table is for an <EntityType>, and it is not overridden by a user...
 			if (source.isBuiltin()){// Check that the source is a vanilla loot table...
-
-
+				//region Fish Loot Tables
 				if (EntityTypes.COD.getDefaultLootTable().orElseThrow().equals(key)) {// And if the entity is a cod, then drop the appropriate loot.
 					return fishLootTable(Items.COD, Items.BONE, key, holder);
 				}
@@ -318,6 +375,17 @@ public class JadisMendedProgression implements ModInitializer {
 				if (EntityTypes.PUFFERFISH.getDefaultLootTable().orElseThrow().equals(key)) {// And if the entity is a cod, then drop the appropriate loot.
 					return fishLootTable(Items.PUFFERFISH, Items.PUFFERFISH, key, holder);//Pufferfish have more sturdy bodies so the body survives more easily.
 				}
+				//endregion
+
+				//region Spider Loot Tables
+				if (EntityTypes.SPIDER.getDefaultLootTable().orElseThrow().equals(key)) {// And if the entity is a cod, then drop the appropriate loot.
+					return original;//Temp
+				}
+				//endregion
+
+
+
+
 
 				if (EntityTypes.WITHER_SKELETON.getDefaultLootTable().orElseThrow().equals(key)) {
 					// Create a new loot pool that will hold the charcoal.

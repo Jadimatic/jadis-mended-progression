@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "minecraft:bookshelf_from_lectern"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "minecraft:lectern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:lectern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "minecraft:lectern"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:bookshelf_from_lectern"
+    ]
+  }
+}

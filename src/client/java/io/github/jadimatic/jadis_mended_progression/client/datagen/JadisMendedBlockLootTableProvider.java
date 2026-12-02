@@ -76,6 +76,15 @@ public class JadisMendedBlockLootTableProvider extends ModBlockLootSubProvider {
 				)
 		);
 
+		add(//Makes bookshelves always drop themselves.
+			Blocks.BOOKSHELF,
+			LootTable.lootTable()
+				.withPool(
+					new LootPool.Builder()
+						.add(LootItem.lootTableItem(Items.BOOKSHELF))
+				)
+		);
+
 		add(//Since the tool requirements are handled elsewhere for this one, it merely specifies what loot should be dropped.
 				JadisMendedBlocks.CHARCOAL_BLOCK,
 				LootTable.lootTable()

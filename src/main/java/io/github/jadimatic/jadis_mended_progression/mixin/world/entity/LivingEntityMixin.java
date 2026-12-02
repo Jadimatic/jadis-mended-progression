@@ -3,20 +3,18 @@ package io.github.jadimatic.jadis_mended_progression.mixin.world.entity;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerLevel;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import org.spongepowered.asm.mixin.Debug;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
+@Debug(export = true)
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin extends Entity{
 
@@ -32,5 +30,14 @@ public abstract class LivingEntityMixin extends Entity{
 	@ModifyExpressionValue(method = "handleOnClimbable", at = @At("MIXINEXTRAS:EXPRESSION"))
 	boolean overrideHandleOnClimbable (boolean original){
 		return original || this.getInBlockState().is(BlockTags.LEAVES);
+	}
+
+	///Fixes vanilla code doing a redundant check for if an item is broken.
+	@Definition(id = "current", local = @Local(type = ItemStack.class, name = "current"))
+	@Definition(id = "isBroken", method = "Lnet/minecraft/world/item/ItemStack;isBroken()Z")
+	@Expression("current.isBroken()")
+	@ModifyExpressionValue(method = "collectEquipmentChanges", at = @At("MIXINEXTRAS:EXPRESSION"))
+	boolean removeIsBrokenCheck(boolean original){
+		return false;//This replaces "current.isBroken()" with "false" after "!", which creates a double negative "true" check, which always passes since it isn't checking anything specific.
 	}
 }
