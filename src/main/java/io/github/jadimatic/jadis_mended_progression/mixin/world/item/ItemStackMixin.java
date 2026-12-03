@@ -2,7 +2,6 @@ package io.github.jadimatic.jadis_mended_progression.mixin.world.item;
 
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
@@ -13,17 +12,19 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.PatchedDataComponentMap;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import org.apache.commons.lang3.function.TriConsumer;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -82,19 +83,35 @@ public abstract class ItemStackMixin {
 
 	//region Change Item Attributes When Broken
 	@Inject(method = "forEachModifier(Lnet/minecraft/world/entity/EquipmentSlot;Ljava/util/function/BiConsumer;)V", at = @At("HEAD"))
-	private void test(EquipmentSlot slot, BiConsumer<Holder<Attribute>, AttributeModifier> consumer, CallbackInfo ci, @Local(argsOnly = true, name = "consumer") LocalRef<BiConsumer<Holder<Attribute>, AttributeModifier>> consumerRef){
+	private void overrideItemAttributes(EquipmentSlot slot, BiConsumer<Holder<Attribute>, AttributeModifier> consumer, CallbackInfo ci, @Local(argsOnly = true, name = "consumer") LocalRef<BiConsumer<Holder<Attribute>, AttributeModifier>> consumerRef){
 		BiConsumer<Holder<Attribute>, AttributeModifier> consumerLambda = (attributeHolder, attributeModifier) -> {
 			//Holder<Attribute> otherHolder = Attributes.BLOCK_BREAK_SPEED;
 			if(this.getDamageValue() < this.getMaxDamage()){
 				consumer.accept(attributeHolder, attributeModifier);
 			}
 			else {
-				if(attributeHolder.value().equals(Attributes.BLOCK_BREAK_SPEED.value())){
+				if(attributeHolder.value().equals(Attributes.ATTACK_DAMAGE.value())){
 					consumer.accept(attributeHolder, new AttributeModifier(attributeModifier.id(), 0, AttributeModifier.Operation.ADD_VALUE));
-
 				}
 				else{
 					consumer.accept(attributeHolder, attributeModifier);
+				}
+			}
+		};
+		consumerRef.set(consumerLambda);
+	}
+	@Inject(method = "forEachModifier(Lnet/minecraft/world/entity/EquipmentSlotGroup;Lorg/apache/commons/lang3/function/TriConsumer;)V", at = @At("HEAD"))
+	private void overrideToolTip(EquipmentSlotGroup slot, TriConsumer<Holder<Attribute>, AttributeModifier, ItemAttributeModifiers.Display> consumer, CallbackInfo ci, @Local(argsOnly = true, name = "consumer") LocalRef<TriConsumer<Holder<Attribute>, AttributeModifier, ItemAttributeModifiers.Display>> consumerRef){
+		TriConsumer<Holder<Attribute>, AttributeModifier, ItemAttributeModifiers.Display> consumerLambda = (attributeHolder, attributeModifier, display) ->{
+			if(this.getDamageValue() < this.getMaxDamage()){
+				consumer.accept(attributeHolder, attributeModifier, display);
+			}
+			else {
+				if (attributeHolder.value().equals(Attributes.ATTACK_DAMAGE.value())){
+					consumer.accept(attributeHolder, new AttributeModifier(attributeModifier.id(), 0, AttributeModifier.Operation.ADD_VALUE), display);
+				}
+				else{
+					consumer.accept(attributeHolder, attributeModifier, display);
 				}
 			}
 		};

@@ -19,16 +19,19 @@ import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.predicates.entity.EntityEquipmentPredicate;
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.loot.EntityLootSubProvider;
 import net.minecraft.resources.Identifier;
 
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.random.Weighted;
+import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
@@ -39,6 +42,7 @@ import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.SpawnData;
 import net.minecraft.world.level.biome.Biomes;
@@ -49,7 +53,12 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFunction;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -64,13 +73,12 @@ public class JadisMendedProgression implements ModInitializer {
 	public static final String MOD_ID = "jadis_mended_progression";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-
 	public static boolean shouldBreak(ItemStack stack){
 		return stack.is(JadisMendedTags.Items.BREAKABLE_ITEMS);
 		//return !stack.is(JadisMendedTags.Items.BROKEN_BLACKLIST) && stack.getDamageValue() > 0 && stack.getDamageValue() >= stack.getMaxDamage() - (stack.getComponents().has(DataComponents.GLIDER) ? 1 : 0/*If the item is a glider return 1, if not return 0. this will tell isBroken that the item is 1 damage away from breaking if the item is a glider.*/);
 	}
 
-	private LootTable fishLootTable (/*EntityType<?> entityType, */ItemLike fishItem, ItemLike skeletalItem, ResourceKey<LootTable> key, HolderLookup.Provider holder){
+	private LootTable fishLootTable (ItemLike fishItem, ItemLike skeletalItem, ResourceKey<LootTable> key, HolderLookup.Provider holder){
 		LootPool.Builder pool = LootPool.lootPool()// Create a new loot pool that will hold the bone.
 			.add(LootItem.lootTableItem(fishItem)//Add the fish as an item...
 				.when(LootItemEntityPropertyCondition.hasProperties(
@@ -87,6 +95,27 @@ public class JadisMendedProgression implements ModInitializer {
 				)
 				.otherwise(LootItem.lootTableItem(skeletalItem)));// Otherwise, always drop a bone.
 		return LootTable.lootTable().withPool(pool).build();// Create a new loot table with the loot pool.
+	}
+
+	private LootTable spiderLootTable (ItemLike eyeItem, ItemLike silkItem, ResourceKey<LootTable> key, HolderLookup.Provider holder){
+		LootPool.Builder eyePool = LootPool.lootPool()// Create a loot pool to hold the spider eyes.
+			.setRolls(ContextIntProviders.exactly(1))
+			.add(
+				LootItem.lootTableItem(eyeItem)
+					.apply(SetItemCountFunction.setCount(ContextIntProviders.between(4, 8)))
+					.apply(EnchantedCountIncreaseFunction.lootingMultiplier(holder.lookupOrThrow(Registries.ENCHANTMENT), ContextFloatProviders.between(0.0F, 1.0F)))
+			)
+			.when(LootItemKilledByPlayerCondition.killedByPlayer());
+
+		LootPool.Builder stringPool = LootPool.lootPool()// Create a loot pool to hold the string.
+			.setRolls(ContextIntProviders.exactly(1))
+			.add(
+				LootItem.lootTableItem(silkItem)
+					.apply(SetItemCountFunction.setCount(ContextIntProviders.between(4, 10)))
+					.apply(EnchantedCountIncreaseFunction.lootingMultiplier(holder.lookupOrThrow(Registries.ENCHANTMENT), ContextFloatProviders.between(0.0F, 1.0F)))
+			);
+
+		return LootTable.lootTable().withPool(eyePool).withPool(stringPool).build();// Create a new loot table with the loot pool.
 	}
 
 	///This is a helper method for a reusable food poisoning effect.<br>
@@ -214,8 +243,6 @@ public class JadisMendedProgression implements ModInitializer {
 			context.modify(Items.ROTTEN_FLESH, builder -> builder.set(DataComponents.CONSUMABLE, Consumables.defaultFood().onConsume(//Risks the same hunger effect as raw chicken.
 				new ApplyStatusEffectsConsumeEffect(FOOD_POISONING(6), 0.8F)
 			).build()));
-
-			//new MobEffectInstance(MobEffects.HUNGER, 600, 0), 0.8F
 			//endregion
 
 
@@ -228,19 +255,18 @@ public class JadisMendedProgression implements ModInitializer {
 
 
 		Consumer<BiomeModificationContext> entityType = (biomeModificationContext) -> {
-			MobSpawnSettings.SpawnerData woopee = null;
+			MobSpawnSettings.SpawnerData creeperSpawnerData = null;
 			for(Weighted<MobSpawnSettings.SpawnerData> spawnData : biomeModificationContext.getMobSpawnSettings().getMobs(MobCategory.MONSTER)){
-				if (spawnData.value().type().equals(EntityTypes.CREEPER)){
-					//Set woopee here
-					woopee = spawnData.value();
-					break;
+				if (spawnData.value().type().equals(EntityTypes.CREEPER)){//If the selected SpawnerData is of a creeper...
+					creeperSpawnerData = spawnData.value();//Store that SpawnerData in creeperSpawnerData...
+					break;//Then break out of the for loop.
 				}
 			}
-			if(woopee != null){
-
-				biomeModificationContext.getMobSpawnSettings().removeSpawns(???);
+			if(creeperSpawnerData != null){//If the SpawnerData is not null...
+				biomeModificationContext.getMobSpawnSettings().removeSpawns((mobCategory, spawnerData) -> spawnerData.type().equals(EntityTypes.CREEPER));//Remove creeper spawns
+				biomeModificationContext.getMobSpawnSettings().addSpawn(EntityTypes.CREEPER, 200, creeperSpawnerData.count());//Add creeper spawns back with double the original weight, so they spawn much more frequently.
+				// You can find the original weights in "BiomeDefaultFeatures.java".
 			}
-			//biomeModificationContext.getMobSpawnSettings().getMobs(MobCategory.MONSTER);
 		};
 
 		BiomeModifications.create(Identifier.fromNamespaceAndPath(JadisMendedProgression.MOD_ID, "lush_cave_creeper_bias"))
@@ -249,7 +275,7 @@ public class JadisMendedProgression implements ModInitializer {
 
 
 
-		LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> {
+		/*LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> {
 			// Replace the coal dropped by wither skeletons with charcoal.
 			if (holder.is(EntityTypes.WITHER_SKELETON.getDefaultLootTable().orElseThrow())) {//If the entity is a wither skeleton...
 				for (int i = 0; i < drops.size(); i++) {//Run an indexed for loop of the drops list.
@@ -259,10 +285,7 @@ public class JadisMendedProgression implements ModInitializer {
 					}
 				}
 			}
-		});
-
-
-
+		});*/
 
 		//region Modified Block Tables
 		LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
@@ -277,20 +300,6 @@ public class JadisMendedProgression implements ModInitializer {
 			}
 		});
 		//endregion
-
-
-
-
-
-		LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> {
-			// Replace cobblestone drop in stone loot table with stone in the drops.
-			if (holder.is(Blocks.STONE.getLootTable().orElseThrow())) {
-				// Only replace if cobblestone is actually present, so we don't override already modified drops.
-				if (drops.removeIf(stack -> stack.is(Items.COBBLESTONE))) {
-					drops.add(new ItemStack(Items.STONE, 2));
-				}
-			}
-		});
 
 
 
@@ -378,13 +387,10 @@ public class JadisMendedProgression implements ModInitializer {
 				//endregion
 
 				//region Spider Loot Tables
-				if (EntityTypes.SPIDER.getDefaultLootTable().orElseThrow().equals(key)) {// And if the entity is a cod, then drop the appropriate loot.
-					return original;//Temp
+				if (EntityTypes.SPIDER.getDefaultLootTable().orElseThrow().equals(key) || EntityTypes.CAVE_SPIDER.getDefaultLootTable().orElseThrow().equals(key)) {// If the entity is either a cave or normal spider.
+					return spiderLootTable(Items.SPIDER_EYE, Items.STRING, key, holder);
 				}
 				//endregion
-
-
-
 
 
 				if (EntityTypes.WITHER_SKELETON.getDefaultLootTable().orElseThrow().equals(key)) {
@@ -395,11 +401,6 @@ public class JadisMendedProgression implements ModInitializer {
 					// Create a new loot table with the loot pool
 					return LootTable.lootTable().withPool(pool).build();
 				}
-
-
-
-
-
 
 
 			}
