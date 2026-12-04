@@ -2,6 +2,7 @@ package io.github.jadimatic.jadis_mended_progression.mixin.world.item;
 
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
@@ -82,6 +83,11 @@ public abstract class ItemStackMixin {
 
 
 	//region Change Item Attributes When Broken
+	@Unique
+	private double calculateBrokenItemAttackDamage(double amount){
+		return amount / 2;
+	}
+
 	@Inject(method = "forEachModifier(Lnet/minecraft/world/entity/EquipmentSlot;Ljava/util/function/BiConsumer;)V", at = @At("HEAD"))
 	private void overrideItemAttributes(EquipmentSlot slot, BiConsumer<Holder<Attribute>, AttributeModifier> consumer, CallbackInfo ci, @Local(argsOnly = true, name = "consumer") LocalRef<BiConsumer<Holder<Attribute>, AttributeModifier>> consumerRef){
 		BiConsumer<Holder<Attribute>, AttributeModifier> consumerLambda = (attributeHolder, attributeModifier) -> {
@@ -91,7 +97,7 @@ public abstract class ItemStackMixin {
 			}
 			else {
 				if(attributeHolder.value().equals(Attributes.ATTACK_DAMAGE.value())){
-					consumer.accept(attributeHolder, new AttributeModifier(attributeModifier.id(), 0, AttributeModifier.Operation.ADD_VALUE));
+					consumer.accept(attributeHolder, new AttributeModifier(attributeModifier.id(), calculateBrokenItemAttackDamage(attributeModifier.amount()), AttributeModifier.Operation.ADD_VALUE));
 				}
 				else{
 					consumer.accept(attributeHolder, attributeModifier);
@@ -108,7 +114,7 @@ public abstract class ItemStackMixin {
 			}
 			else {
 				if (attributeHolder.value().equals(Attributes.ATTACK_DAMAGE.value())){
-					consumer.accept(attributeHolder, new AttributeModifier(attributeModifier.id(), 0, AttributeModifier.Operation.ADD_VALUE), display);
+					consumer.accept(attributeHolder, new AttributeModifier(attributeModifier.id(), calculateBrokenItemAttackDamage(attributeModifier.amount()), AttributeModifier.Operation.ADD_VALUE), display);
 				}
 				else{
 					consumer.accept(attributeHolder, attributeModifier, display);
@@ -118,7 +124,20 @@ public abstract class ItemStackMixin {
 		consumerRef.set(consumerLambda);
 	}
 
+	@Unique
+	private float calculateMiningSpeed(float speed){
+		return (speed / 3.3F);//This exact math was found through hours of debugging and is very precise, changing it would through things off.
+	}
 
+	@ModifyReturnValue(method = "getDestroySpeed", at = @At("RETURN"))
+	private float overrideGetDestroySpeed(float original){
+
+		if (this.isBroken()){//If the tool is broken.
+			return calculateMiningSpeed(1.0F);//Return the desired speed. This is currently the same as the default mining speed.
+		} else { return original; }//Otherwise return the original speed.
+
+		//return this.isBroken() ? calculateMiningSpeed(1.0F) : original;
+	}
 	//endregion
 
 

@@ -303,24 +303,24 @@ public class JadisMendedProgression implements ModInitializer {
 
 
 
-
-
-
-
-
-
-
-
-
-		/* Data for the cave spider and normal spider loot tables, which we will be completely replacing with a new version and modified drops.
+		/*Data for the wither skeleton loot table.
 		this.add(
-			EntityTypes.CAVE_SPIDER,
+			EntityTypes.WITHER_SKELETON,
 			LootTable.lootTable()
 				.withPool(
 					LootPool.lootPool()
 						.setRolls(ContextIntProviders.exactly(1))
 						.add(
-							LootItem.lootTableItem(Items.STRING)
+							LootItem.lootTableItem(Items.COAL)
+								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(-1, 1)))
+								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0.0F, 1.0F)))
+						)
+				)
+				.withPool(
+					LootPool.lootPool()
+						.setRolls(ContextIntProviders.exactly(1))
+						.add(
+							LootItem.lootTableItem(Items.BONE)
 								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
 								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0.0F, 1.0F)))
 						)
@@ -328,44 +328,14 @@ public class JadisMendedProgression implements ModInitializer {
 				.withPool(
 					LootPool.lootPool()
 						.setRolls(ContextIntProviders.exactly(1))
-						.add(
-							LootItem.lootTableItem(Items.SPIDER_EYE)
-								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(-1, 1)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0.0F, 1.0F)))
-						)
+						.add(LootItem.lootTableItem(Blocks.WITHER_SKELETON_SKULL))
 						.when(LootItemKilledByPlayerCondition.killedByPlayer())
+						.when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(this.enchantments, 0.025F, 0.01F))
 				)
 		);
-
-
-
-		this.add(
-			EntityTypes.SPIDER,
-			LootTable.lootTable()
-				.withPool(
-					LootPool.lootPool()
-						.setRolls(ContextIntProviders.exactly(1))
-						.add(
-							LootItem.lootTableItem(Items.STRING)
-								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0.0F, 1.0F)))
-						)
-				)
-				.withPool(
-					LootPool.lootPool()
-						.setRolls(ContextIntProviders.exactly(1))
-						.add(
-							LootItem.lootTableItem(Items.SPIDER_EYE)
-								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(-1, 1)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0.0F, 1.0F)))
-						)
-						.when(LootItemKilledByPlayerCondition.killedByPlayer())
-				)
-		);
-
-
-
 		*/
+
+
 
 
 		LootTableEvents.REPLACE.register((key, original, source, holder) -> {

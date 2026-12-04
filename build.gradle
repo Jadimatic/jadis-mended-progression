@@ -19,6 +19,14 @@ repositories {
 }
 
 loom {
+
+	runs {
+		client {
+
+			jvmArguments = ["-Dmixin.debug.export=true"]
+		}
+	}
+
 	splitEnvironmentSourceSets()
 
 	mods {
