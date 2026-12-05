@@ -23,6 +23,7 @@
   },
   "mixins": [
     "IdentifierPatternAccessor",
+    "gui.screens.inventory.AnvilScreenMixin",
     "tutorial.CraftPlanksTutorialStepMixin",
     "tutorial.TutorialStepsMixin"
   ]

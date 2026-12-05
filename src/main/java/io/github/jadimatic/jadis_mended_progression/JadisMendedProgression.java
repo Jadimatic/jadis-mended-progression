@@ -10,6 +10,7 @@ import io.github.jadimatic.jadis_mended_progression.references.JadisMendedTags;
 import io.github.jadimatic.jadis_mended_progression.worldgen.gen.JadisMendedWorldGeneration;
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.advancement.v1.AdvancementEvents;
 import net.fabricmc.fabric.api.biome.v1.BiomeModificationContext;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
@@ -36,6 +37,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ToolMaterial;
@@ -139,21 +141,20 @@ public class JadisMendedProgression implements ModInitializer {
 
 
 		DefaultItemComponentEvents.MODIFY.register(context -> {
-			/*context.modify(Items.STONE_PICKAXE, builder -> builder
-				.set(DataComponents.MAX_DAMAGE, 3)//This is the tool's durability
+			context.modify(Items.WOODEN_PICKAXE, builder -> builder
+				.set(DataComponents.MAX_DAMAGE, 0)//This is the tool's durability
 				.set(DataComponents.TOOL,
 					new Tool(
 						List.of(
-							Tool.Rule.deniesDrops(registrationLookup.getOrThrow(ToolMaterial.STONE.incorrectBlocksForDrops())),//NO TOUCHY, THIS IS ONLY HERE TO MAKE SURE IT STILL EXISTS!!!
-							Tool.Rule.minesAndDrops(registrationLookup.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), 1f)//Tool speed is changed here.
+							Tool.Rule.deniesDrops(BuiltInRegistries.BLOCK.getOrThrow(ToolMaterial.STONE.incorrectBlocksForDrops())),
+							Tool.Rule.minesAndDrops(BuiltInRegistries.BLOCK.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), 2.0f)
 						),
 						1.0F,//NO TOUCHY THIS, IT ONLY EXISTS FOR THE METHOD TO FUNCTION!!!
 						1,//How much durability is lost per block mined.
 						true//Whether the tool can destroy blocks in creative, this is pretty much redundant, but still needs to exist.
 					))
-				.set(REPAIR_COST, 1)
 			);
-			*/
+
 
 			context.modify(Items.STONE_PICKAXE, builder -> builder.set(DataComponents.TOOL,
 				new Tool(
@@ -301,6 +302,14 @@ public class JadisMendedProgression implements ModInitializer {
 		});
 		//endregion
 
+
+		AdvancementEvents.REPLACE.register((identifier, advancement, advancementSource, provider) ->{
+
+			//return
+
+
+			return null;
+		});
 
 
 		/*Data for the wither skeleton loot table.
