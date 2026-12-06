@@ -168,6 +168,18 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 					.unlockedBy(Items.LECTERN.toString(), has(Items.LECTERN))
 					.save(output, "bookshelf_from_lectern");
 
+				shapeless(RecipeCategory.BUILDING_BLOCKS, Items.CHIPPED_ANVIL)
+					.requires(Items.DAMAGED_ANVIL)
+					.requires(Items.IRON_BLOCK)
+					.unlockedBy(Items.DAMAGED_ANVIL.toString(), has(Items.DAMAGED_ANVIL))
+					.save(output, "damaged_anvil_repair");
+
+				shapeless(RecipeCategory.BUILDING_BLOCKS, Items.ANVIL)
+					.requires(Items.CHIPPED_ANVIL)
+					.requires(Items.IRON_BLOCK)
+					.unlockedBy(Items.CHIPPED_ANVIL.toString(), has(Items.CHIPPED_ANVIL))
+					.save(output, "chipped_anvil_repair");
+
 				//region Generate Button Recipes
 				ArrayList<ArrayList<Item>> buttonGenerateList = new ArrayList<>();
 				//Argument one is the INPUT item, Argument 2 is the OUTPUT item

@@ -13,19 +13,5 @@ public class AnvilScreenMixin {
 	@Definition(id = "cost", local = @Local(type = int.class, name = "cost"))
 	@Expression("cost >= 40")
 	@ModifyExpressionValue(method = "extractLabels", at = @At("MIXINEXTRAS:EXPRESSION"))
-	boolean removeCostCheck(boolean original){
-		return false;//This replaces "cost >= 40" with "false", which will always fail if we understand correctly, since it isn't checking anything specific and so will by default check if the application is running.
-	}
-
-
-
-
-
-
-	//cost >= 40 && !this.minecraft.player.hasInfiniteMaterials()
-
-
-
-
-
+	boolean removeTooExpensiveCheck(boolean original){ return false; }//Replaces "cost >= 40" with "false", which will always fail because when not checking against anything it checks if the app is running by default, or in this case if it isn't running.
 }
