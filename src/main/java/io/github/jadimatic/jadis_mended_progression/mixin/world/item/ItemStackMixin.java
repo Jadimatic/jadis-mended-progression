@@ -132,9 +132,14 @@ public abstract class ItemStackMixin {
 	@ModifyReturnValue(method = "getDestroySpeed", at = @At("RETURN"))
 	private float overrideGetDestroySpeed(float original){
 
+		/*
 		if (this.isBroken() && this.getMaxDamage() > 0){//If the tool is broken.
 			return calculateMiningSpeed(1.0F);//Return the desired speed. This is currently the same as the default mining speed.
 		} else { return original; }//Otherwise return the original speed.
+		*/
+
+		return this.isBroken() ? calculateMiningSpeed(1.0F):original;
+
 
 		//return this.isBroken() ? calculateMiningSpeed(1.0F) : original;
 	}

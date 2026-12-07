@@ -1,6 +1,7 @@
 package io.github.jadimatic.jadis_mended_progression.client.datagen;
 
 import io.github.jadimatic.jadis_mended_progression.block.JadisMendedBlocks;
+import io.github.jadimatic.jadis_mended_progression.client.data.models.JadisMendedItemModelGenerators;
 import io.github.jadimatic.jadis_mended_progression.item.JadisMendedItems;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
