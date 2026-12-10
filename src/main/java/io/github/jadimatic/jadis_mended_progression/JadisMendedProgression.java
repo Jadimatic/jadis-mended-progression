@@ -17,6 +17,7 @@ import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
 import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
+import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.predicates.entity.EntityEquipmentPredicate;
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
@@ -59,6 +60,7 @@ import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFu
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.slf4j.Logger;
@@ -141,7 +143,7 @@ public class JadisMendedProgression implements ModInitializer {
 
 
 		DefaultItemComponentEvents.MODIFY.register(context -> {
-			context.modify(Items.WOODEN_PICKAXE, builder -> builder
+			/*context.modify(Items.WOODEN_PICKAXE, builder -> builder //This is example code for how to make a tool unbreakable.
 				.set(DataComponents.MAX_DAMAGE, 0)//This is the tool's durability
 				.set(DataComponents.TOOL,
 					new Tool(
@@ -153,7 +155,9 @@ public class JadisMendedProgression implements ModInitializer {
 						1,//How much durability is lost per block mined.
 						true//Whether the tool can destroy blocks in creative, this is pretty much redundant, but still needs to exist.
 					))
-			);
+			);*/
+
+			FlammableBlockRegistry.getDefaultInstance().add(JadisMendedBlocks.CHARCOAL_BLOCK, 5, 5);
 
 
 			context.modify(Items.STONE_PICKAXE, builder -> builder.set(DataComponents.TOOL,
@@ -167,6 +171,13 @@ public class JadisMendedProgression implements ModInitializer {
 					true
 				)));
 
+
+			context.modify(Items.ELYTRA, builder -> builder
+				.set(JadisMendedDataComponents.REPAIR_AMOUNT, 0.50f)
+			);
+			context.modify(Items.WOODEN_PICKAXE, builder -> builder
+				.set(JadisMendedDataComponents.REPAIR_AMOUNT, 0.50f)
+			);
 			context.modify(Items.COPPER_PICKAXE, builder -> builder
 				.set(JadisMendedDataComponents.REPAIR_AMOUNT, 0.50f)
 			);
@@ -276,30 +287,55 @@ public class JadisMendedProgression implements ModInitializer {
 
 
 
-		/*LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> {
-			// Replace the coal dropped by wither skeletons with charcoal.
-			if (holder.is(EntityTypes.WITHER_SKELETON.getDefaultLootTable().orElseThrow())) {//If the entity is a wither skeleton...
-				for (int i = 0; i < drops.size(); i++) {//Run an indexed for loop of the drops list.
-					ItemStack item = drops.get(i);//Get the currently selected ItemStack from the drops list.
-					if(item.is(Items.COAL)){//And if the ItemStack is coal...
-						drops.set(i, new ItemStack(Items.CHARCOAL, item.count()));//Replace it with an ItemStack of charcoal, inheriting the count of the original.
-					}
-				}
-			}
-		});*/
+
 
 		//region Modified Block Tables
 		LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
-			// If the loot table is for a chiseled bookshelf, and it is not overridden by a user:
-			if (source.isBuiltin() && Blocks.CHISELED_BOOKSHELF.getLootTable().orElseThrow().equals(key)) {
-				// Create a new loot pool that will hold the bookshelf.
-				LootPool.Builder pool = LootPool.lootPool()
-					// Add the bookshelf...
-					.add(LootItem.lootTableItem(Items.CHISELED_BOOKSHELF));
-				// Add the loot pool to the loot table
-				tableBuilder.withPool(pool);
+			// If the loot table is not overridden by a user...
+			if(source.isBuiltin()){
+				// If the loot table is for a chiseled bookshelf
+				if (Blocks.CHISELED_BOOKSHELF.getLootTable().orElseThrow().equals(key)) {
+					// Create a new loot pool that will hold the bookshelf.
+					LootPool.Builder pool = LootPool.lootPool()
+						// Add the bookshelf...
+						.add(LootItem.lootTableItem(Items.CHISELED_BOOKSHELF));
+					// Add the loot pool to the loot table
+					tableBuilder.withPool(pool);
+				}
+
+
+				// If the loot table is for seagrass
+				/*if (Blocks.SEAGRASS.getLootTable().orElseThrow().equals(key)) {
+					// Create a new loot pool that will hold the seagrass.
+					LootPool.Builder pool = LootPool.lootPool()
+						// Add the seagrass...
+						.add(LootItem.lootTableItem(Items.SEAGRASS)
+							.when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(items, ))).and(randomChance(0.25f))// And this roll succeeds.(~1 in every 4 fish.)
+							));
+					// Add the loot pool to the loot table
+					tableBuilder.withPool(pool);
+				}*/
+
+
 			}
+
+
+
 		});
+
+		LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> {
+			int grassDropSize = 0;
+			boolean replaceWheatSeeds = false;
+			// Replace the wheat seeds dropped by short grass with making it drop itself.
+			if (holder.is(Blocks.SHORT_GRASS.getLootTable().orElseThrow())) { replaceWheatSeeds = true; grassDropSize = 1; }
+			if (holder.is(Blocks.TALL_GRASS.getLootTable().orElseThrow())){ replaceWheatSeeds = true; grassDropSize = 2; }
+			if (replaceWheatSeeds && drops.removeIf(stack -> stack.is(Items.WHEAT_SEEDS))) {//If the drop ItemStack is wheat seeds and the block is either short or tall grass...
+				drops.add(new ItemStack(Items.SHORT_GRASS, grassDropSize));//Replace it with an ItemStack of short grass with the appropriate count.
+			}
+
+
+		});
+
 		//endregion
 
 

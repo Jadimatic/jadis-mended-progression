@@ -1,0 +1,18 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/wooden_shovel"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/wooden_shovel_broken"
+    },
+    "predicate": "minecraft:damage",
+    "property": "minecraft:component",
+    "value": {
+      "durability": 0
+    }
+  }
+}

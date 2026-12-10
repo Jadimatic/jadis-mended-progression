@@ -5,10 +5,14 @@ import io.github.jadimatic.jadis_mended_progression.references.JadisMendedTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.references.BlockIds;
+import net.minecraft.references.BlockItemId;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.references.ItemIds;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -19,7 +23,12 @@ public class JadisMendedItemTagsProvider extends FabricTagsProvider.ItemTagsProv
 
 	@Override
 	protected void addTags(HolderLookup.Provider registries) {
-		builder(BlockItemTags.LANTERNS.item());//Adds a reference to #minecraft:lanterns(without this the tag fails to generate).
+		//region Item Tag References
+		//This is necessary for the use of these tags in other tags, or else they will fail to generate.
+		builder(BlockItemTags.LANTERNS.item());
+		builder(BlockItemTags.LEAVES.item());
+		//endregion
+
 		builder(JadisMendedTags.Items.LANTERNS)
 			.addTag(BlockItemTags.LANTERNS.item());//Adds #minecraft:lanterns to the #jadis_mended_progression:lanterns tag.
 
@@ -50,5 +59,18 @@ public class JadisMendedItemTagsProvider extends FabricTagsProvider.ItemTagsProv
 		builder(JadisMendedTags.Items.BREAKABLE_ITEMS)
 			.add(ItemIds.WARPED_FUNGUS_ON_A_STICK)
 			.add(ItemIds.CARROT_ON_A_STICK);
+
+		builder(JadisMendedTags.Items.PLANT_FIBERS)
+			.addTag(ItemTags.LEAVES)
+			.add(BlockItemIds.VINE)
+			.add(BlockItemIds.SHORT_GRASS)
+			.add(BlockItemIds.TALL_GRASS)
+			.add(BlockItemIds.BUSH)
+			.add(BlockItemIds.FIREFLY_BUSH)
+			.add(BlockItemIds.SMALL_DRIPLEAF)
+			.add(BlockItemIds.BIG_DRIPLEAF)
+			.add(BlockItemIds.AZALEA)
+			.add(BlockItemIds.FLOWERING_AZALEA)
+			.add(BlockItemIds.SEAGRASS);
 	}
 }

@@ -11,12 +11,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.CookingBookCategory;
-import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.ItemLike;
 import org.jspecify.annotations.NonNull;
 
@@ -129,6 +129,23 @@ public class JadisMendedRecipeProvider extends FabricRecipeProvider {
 					.define('S', Items.SOUL_SAND)
 					.unlockedBy(getHasName(Items.SOUL_SAND), has(Items.SOUL_SAND))
 					.save(output);
+
+				shapeless(RecipeCategory.BUILDING_BLOCKS, Items.TALL_GRASS)
+					.requires(Items.DRY_TALL_GRASS)
+					.requires(Items.POTION)//Fix this to not consume the bottle!
+					.unlockedBy(getHasName(Items.DRY_TALL_GRASS), has(Items.DRY_TALL_GRASS))
+					.save(output, "tall_grass_from_dry_tall_grass");
+
+				shapeless(RecipeCategory.BUILDING_BLOCKS, Items.SHORT_GRASS)
+					.requires(Items.DRY_SHORT_GRASS)
+					.requires(Items.POTION)
+					.unlockedBy(getHasName(Items.DRY_SHORT_GRASS), has(Items.DRY_SHORT_GRASS))
+					.save(output, "short_grass_from_dry_short_grass");
+
+
+
+				oreSmelting(List.of(Items.TALL_GRASS), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, Items.DRY_TALL_GRASS, 0, 25, "dry_tall_grass_from_tall_grass");
+				oreSmelting(List.of(Items.SHORT_GRASS), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, Items.DRY_SHORT_GRASS, 0, 25, "dry_short_grass_from_short_grass");
 
 				buildPickaxeRecipe(Items.STICK, JadisMendedTags.Items.BRONZE_INGOTS, JadisMendedItems.BRONZE_PICKAXE).save(output);
 			}

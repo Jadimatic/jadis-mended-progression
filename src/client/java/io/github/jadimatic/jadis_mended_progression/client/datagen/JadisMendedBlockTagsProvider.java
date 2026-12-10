@@ -1,5 +1,6 @@
 package io.github.jadimatic.jadis_mended_progression.client.datagen;
 
+import io.github.jadimatic.jadis_mended_progression.block.JadisMendedBlocks;
 import io.github.jadimatic.jadis_mended_progression.references.JadisMendedBlockItemIds;
 import io.github.jadimatic.jadis_mended_progression.references.JadisMendedTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -25,6 +26,12 @@ public class JadisMendedBlockTagsProvider extends FabricTagsProvider.BlockTagsPr
 			.add(JadisMendedBlockItemIds.CHARCOAL_BLOCK.block())
 			.add(JadisMendedBlockItemIds.TIN_ORE.block())
 			.add(JadisMendedBlockItemIds.CUT_IRON.block());
+
+		builder(BlockTags.INFINIBURN_OVERWORLD)//Makes blocks burn forever.
+			.add(BlockItemIds.SULFUR.block())
+			.add(BlockItemIds.POTENT_SULFUR.block())
+			.add(BlockItemIds.SULFUR_STAIRS.block())
+			.add(BlockItemIds.SULFUR_SLAB.block());
 
 		builder(BlockTags.NEEDS_STONE_TOOL)
 			.add(JadisMendedBlockItemIds.CHARCOAL_BLOCK.block())

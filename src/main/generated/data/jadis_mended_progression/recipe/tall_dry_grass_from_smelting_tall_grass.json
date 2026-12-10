@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 25,
+  "group": "dry_tall_grass_from_tall_grass",
+  "ingredient": "minecraft:tall_grass",
+  "result": {
+    "id": "minecraft:tall_dry_grass"
+  }
+}

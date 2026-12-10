@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 25,
+  "group": "dry_short_grass_from_short_grass",
+  "ingredient": "minecraft:short_grass",
+  "result": {
+    "id": "minecraft:short_dry_grass"
+  }
+}

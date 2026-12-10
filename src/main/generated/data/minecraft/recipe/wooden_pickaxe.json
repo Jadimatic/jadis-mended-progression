@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "#jadis_mended_progression:plant_fibers",
+    "P": "#minecraft:planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "PFP",
+    " S ",
+    " S "
+  ],
+  "result": {
+    "id": "minecraft:wooden_pickaxe"
+  }
+}

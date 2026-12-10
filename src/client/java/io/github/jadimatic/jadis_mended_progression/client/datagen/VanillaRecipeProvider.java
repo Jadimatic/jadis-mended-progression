@@ -2,6 +2,7 @@ package io.github.jadimatic.jadis_mended_progression.client.datagen;
 
 import io.github.jadimatic.jadis_mended_progression.block.JadisMendedBlocks;
 import io.github.jadimatic.jadis_mended_progression.item.JadisMendedItems;
+import io.github.jadimatic.jadis_mended_progression.references.JadisMendedTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.Advancement;
@@ -85,6 +86,16 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 					.define('N', Items.IRON_NUGGET)
 					.define('I', Items.IRON_INGOT)
 					.unlockedBy(Items.IRON_INGOT.toString(), has(Items.IRON_INGOT))
+					.save(output);
+
+				shaped(RecipeCategory.TOOLS, Items.WOODEN_PICKAXE)
+					.pattern("PFP")
+					.pattern(" S ")
+					.pattern(" S ")
+					.define('S', Items.STICK)
+					.define('F', JadisMendedTags.Items.PLANT_FIBERS)
+					.define('P', ItemTags.PLANKS)
+					.unlockedBy(ItemTags.PLANKS.toString(), has(ItemTags.PLANKS))
 					.save(output);
 
 				shaped(RecipeCategory.TOOLS, Items.STONE_PICKAXE)
@@ -418,9 +429,10 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 
 				//region Generate Copper Recipes
 				List<Block> cutCopperList =  Blocks.CUT_COPPER.asList();
-				List<Item> cutCopperSlabList =  Items.CUT_COPPER_SLAB.asList();
-				List<Item> cutCopperStairList =  Items.CUT_COPPER_STAIRS.asList();
-				List<Item> copperBlockList =  Items.COPPER_BLOCK.asList();
+				List<Block> cutCopperSlabList =  Blocks.CUT_COPPER_SLAB.asList();
+				List<Block> cutCopperStairList =  Blocks.CUT_COPPER_STAIRS.asList();
+				List<Block> copperBlockList =  Blocks.COPPER_BLOCK.asList();
+				List<Block> chiseledCopperList =  Blocks.CHISELED_COPPER.asList();
 				for (int i = 0; i < copperBlockList.size(); ++i) {
 					//Loops through the list and obtains the values from the nested list to fill out the recipe
 					//Index 0 is the INPUT
@@ -437,9 +449,22 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(cutCopperList.get(i).asItem()), has(cutCopperList.get(i).asItem()))
 						.save(output);
 
+					shaped(RecipeCategory.BUILDING_BLOCKS, chiseledCopperList.get(i).asItem(), 2)
+						.pattern("SS")
+						.pattern("SS")
+						.define('S', cutCopperSlabList.get(i))
+						.unlockedBy(getHasName(cutCopperSlabList.get(i)), has(cutCopperSlabList.get(i)))
+						.save(output);
 
-					shapeless(RecipeCategory.BUILDING_BLOCKS, cutCopperList.get(i).asItem())
-						.requires(cutCopperSlabList.get(i), 2)
+					shapeless(RecipeCategory.BUILDING_BLOCKS, cutCopperSlabList.get(i), 2)
+						.requires(chiseledCopperList.get(i).asItem())
+						.unlockedBy(getHasName(chiseledCopperList.get(i).asItem()), has(chiseledCopperList.get(i).asItem()))
+						.save(output, getWeatheringName(cutCopperSlabList.get(i)) + "_" + "cut_copper_slabs_from_chiseled_copper");
+
+					shaped(RecipeCategory.BUILDING_BLOCKS, cutCopperList.get(i).asItem())
+						.pattern("S")
+						.pattern("S")
+						.define('S', cutCopperSlabList.get(i))
 						.unlockedBy(getHasName(cutCopperSlabList.get(i)), has(cutCopperSlabList.get(i)))
 						.save(output,getWeatheringName(cutCopperList.get(i)) + "_" + "cut_copper_from_slabs");
 
@@ -522,6 +547,75 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 						.save(output);
 				}
 				//endregion
+
+
+				//region Generate Pillar Block Recipes
+				ArrayList<ArrayList<Item>> pillarGenerateList = new ArrayList<>();
+				//Argument one is the INPUT item, Argument 2 is the OUTPUT item
+				//Argument 3 is the list to add it to! This is important depending on the kind of recipe to be generated!
+				createTwoItemList(Items.PURPUR_BLOCK, Items.PURPUR_PILLAR, pillarGenerateList);
+				createTwoItemList(Items.QUARTZ_BLOCK, Items.QUARTZ_PILLAR, pillarGenerateList);
+
+				//Loops through the list initialized above and mass registers the recipes
+				for (ArrayList<Item> gottenPillarList : slabGenerateList) {
+					//Loops through the list and obtains the values from the nested list to fill out the recipe
+					//Index 0 is the INPUT
+					//Index 1 is the OUTPUT
+
+					shaped(RecipeCategory.BUILDING_BLOCKS, gottenPillarList.get(1),2)
+						.pattern("B")
+						.pattern("B")
+						.define('B', gottenPillarList.get(0))
+						.unlockedBy(getHasName(gottenPillarList.get(0)), has(gottenPillarList.get(0)))
+						.save(output);
+
+					shapeless(RecipeCategory.BUILDING_BLOCKS, gottenPillarList.get(0))//Reverse recipe.
+						.requires(gottenPillarList.get(1))
+						.unlockedBy(getHasName(gottenPillarList.get(1)), has(gottenPillarList.get(1)))
+						.save(output, gottenPillarList.get(0).toString() + "_from_pillar");
+				}
+				//endregion
+
+
+
+
+
+				//region Generate Most Chiseled Block Recipes
+				ArrayList<ArrayList<Item>> chiseledGenerateList = new ArrayList<>();
+				//Argument one is the INPUT item, Argument 2 is the OUTPUT item
+				//Argument 3 is the list to add it to! This is important depending on the kind of recipe to be generated!
+				createTwoItemList(Items.POLISHED_BLACKSTONE_SLAB, Items.CHISELED_POLISHED_BLACKSTONE, chiseledGenerateList);
+				createTwoItemList(Items.STONE_BRICK_SLAB, Items.CHISELED_STONE_BRICKS, chiseledGenerateList);
+				createTwoItemList(Items.SANDSTONE_SLAB, Items.CHISELED_SANDSTONE, chiseledGenerateList);
+				createTwoItemList(Items.RED_SANDSTONE_SLAB, Items.CHISELED_RED_SANDSTONE, chiseledGenerateList);
+				createTwoItemList(Items.QUARTZ_BLOCK, Items.QUARTZ_PILLAR, chiseledGenerateList);
+				createTwoItemList(Items.QUARTZ_SLAB, Items.CHISELED_QUARTZ_BLOCK, chiseledGenerateList);
+
+				//Loops through the list initialized above and mass registers the recipes
+				for (ArrayList<Item> gottenChiseledList : slabGenerateList) {
+					//Loops through the list and obtains the values from the nested list to fill out the recipe
+					//Index 0 is the INPUT
+					//Index 1 is the OUTPUT
+
+					shaped(RecipeCategory.BUILDING_BLOCKS, gottenChiseledList.get(1),2)
+						.pattern("SS")
+						.pattern("SS")
+						.define('S', gottenChiseledList.get(0))
+						.unlockedBy(getHasName(gottenChiseledList.get(0)), has(gottenChiseledList.get(0)))
+						.save(output);
+
+					shapeless(RecipeCategory.BUILDING_BLOCKS, gottenChiseledList.get(0))//Reverse recipe.
+						.requires(gottenChiseledList.get(1), 2)
+						.unlockedBy(getHasName(gottenChiseledList.get(1)), has(gottenChiseledList.get(1)))
+						.save(output, gottenChiseledList.get(0).toString() + "_from_chiseled_block");
+				}
+				//endregion
+
+
+
+
+
+
 			}
 		};
 	}
