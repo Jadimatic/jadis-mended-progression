@@ -557,7 +557,7 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 				createTwoItemList(Items.QUARTZ_BLOCK, Items.QUARTZ_PILLAR, pillarGenerateList);
 
 				//Loops through the list initialized above and mass registers the recipes
-				for (ArrayList<Item> gottenPillarList : slabGenerateList) {
+				for (ArrayList<Item> gottenPillarList : pillarGenerateList) {
 					//Loops through the list and obtains the values from the nested list to fill out the recipe
 					//Index 0 is the INPUT
 					//Index 1 is the OUTPUT
@@ -588,11 +588,10 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 				createTwoItemList(Items.STONE_BRICK_SLAB, Items.CHISELED_STONE_BRICKS, chiseledGenerateList);
 				createTwoItemList(Items.SANDSTONE_SLAB, Items.CHISELED_SANDSTONE, chiseledGenerateList);
 				createTwoItemList(Items.RED_SANDSTONE_SLAB, Items.CHISELED_RED_SANDSTONE, chiseledGenerateList);
-				createTwoItemList(Items.QUARTZ_BLOCK, Items.QUARTZ_PILLAR, chiseledGenerateList);
 				createTwoItemList(Items.QUARTZ_SLAB, Items.CHISELED_QUARTZ_BLOCK, chiseledGenerateList);
 
 				//Loops through the list initialized above and mass registers the recipes
-				for (ArrayList<Item> gottenChiseledList : slabGenerateList) {
+				for (ArrayList<Item> gottenChiseledList : chiseledGenerateList) {
 					//Loops through the list and obtains the values from the nested list to fill out the recipe
 					//Index 0 is the INPUT
 					//Index 1 is the OUTPUT
@@ -604,8 +603,8 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(gottenChiseledList.get(0)), has(gottenChiseledList.get(0)))
 						.save(output);
 
-					shapeless(RecipeCategory.BUILDING_BLOCKS, gottenChiseledList.get(0))//Reverse recipe.
-						.requires(gottenChiseledList.get(1), 2)
+					shapeless(RecipeCategory.BUILDING_BLOCKS, gottenChiseledList.get(0), 2)//Reverse recipe.
+						.requires(gottenChiseledList.get(1))
 						.unlockedBy(getHasName(gottenChiseledList.get(1)), has(gottenChiseledList.get(1)))
 						.save(output, gottenChiseledList.get(0).toString() + "_from_chiseled_block");
 				}

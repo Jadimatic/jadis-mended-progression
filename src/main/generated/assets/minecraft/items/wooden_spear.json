@@ -1,18 +1,49 @@
 {
   "model": {
-    "type": "minecraft:condition",
-    "on_false": {
-      "type": "minecraft:model",
-      "model": "minecraft:item/wooden_spear"
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:condition",
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/wooden_spear"
+          },
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/wooden_spear_broken"
+          },
+          "predicate": "minecraft:damage",
+          "property": "minecraft:component",
+          "value": {
+            "durability": 0
+          }
+        },
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "on_shelf"
+        ]
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "minecraft:item/wooden_spear_in_hand"
+      },
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "minecraft:item/wooden_spear_in_hand_broken"
+      },
+      "predicate": "minecraft:damage",
+      "property": "minecraft:component",
+      "value": {
+        "durability": 0
+      }
     },
-    "on_true": {
-      "type": "minecraft:model",
-      "model": "minecraft:item/wooden_spear_broken"
-    },
-    "predicate": "minecraft:damage",
-    "property": "minecraft:component",
-    "value": {
-      "durability": 0
-    }
-  }
+    "property": "minecraft:display_context"
+  },
+  "swap_animation_scale": 1.95
 }

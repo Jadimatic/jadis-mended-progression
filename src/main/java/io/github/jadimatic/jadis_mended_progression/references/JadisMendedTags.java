@@ -32,6 +32,7 @@ public class JadisMendedTags {
 		public static final TagKey<Item> REPAIRS_IRON_ANVIL = createTag("repairs_iron_anvil");
 		public static final TagKey<Item> BREAKABLE_ITEMS = createTag("breakable_items");
 		public static final TagKey<Item> PLANT_FIBERS = createTag("plant_fibers");
+		public static final TagKey<Item> SHEARS = createTag("shears");
 
 	}
 }

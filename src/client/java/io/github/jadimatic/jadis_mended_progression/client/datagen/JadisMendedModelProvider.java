@@ -8,10 +8,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.model.ItemModelUtils;
-import net.minecraft.client.data.models.model.ModelTemplate;
-import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.item.ClientItem;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.properties.conditional.Broken;
@@ -39,37 +36,33 @@ public class JadisMendedModelProvider extends FabricModelProvider {
 		blockModelGenerators.createTrivialCube(JadisMendedBlocks.DEEPSLATE_TIN_ORE);
     }
 
+
+	public void generateBreakableSpear(ItemModelGenerators itemModelGenerators, Item item, ModelTemplate template){
+		ItemModel.Unbaked flatModel = ItemModelUtils.conditional(
+			new ComponentMatches(new DataComponentPredicate.Single<>(DataComponentPredicates.DAMAGE, DamagePredicate.durability(MinMaxBounds.Ints.exactly(0)))),
+			ItemModelUtils.plainModel(itemModelGenerators.createFlatItemModel(item, "_broken", template)),
+			ItemModelUtils.plainModel(itemModelGenerators.createFlatItemModel(item, template))
+		);
+
+		ItemModel.Unbaked inHandModel = ItemModelUtils.conditional(
+			new ComponentMatches(new DataComponentPredicate.Single<>(DataComponentPredicates.DAMAGE, DamagePredicate.durability(MinMaxBounds.Ints.exactly(0)))),
+			ItemModelUtils.plainModel(ModelTemplates.SPEAR_IN_HAND.create(ModelLocationUtils.getModelLocation(item, "_in_hand_broken"), TextureMapping.layer0(TextureMapping.getItemTexture(item, "_in_hand_broken")), itemModelGenerators.modelOutput)),
+			ItemModelUtils.plainModel(ModelTemplates.SPEAR_IN_HAND.create(item, TextureMapping.layer0(TextureMapping.getItemTexture(item, "_in_hand")), itemModelGenerators.modelOutput))
+		);
+
+		itemModelGenerators.itemModelOutput.accept(item, ItemModelGenerators.createFlatModelDispatch(
+			flatModel,
+			inHandModel
+		), new ClientItem.Properties(true, false, 1.95F));
+	}
+
 	public void generateBreakableItem(ItemModelGenerators itemModelGenerators, Item item, ModelTemplate template){
-		boolean modelGenerated = false;
-
-		/*if(item.getDefaultInstance().is(ItemTags.SPEARS) && !modelGenerated){//If the item is a spear.
-			ItemModel.Unbaked flatModel = ItemModelUtils.conditional(
-				new ComponentMatches(new DataComponentPredicate.Single<>(DataComponentPredicates.DAMAGE, DamagePredicate.durability(MinMaxBounds.Ints.exactly(0)))),
-				ItemModelUtils.plainModel(itemModelGenerators.createFlatItemModel(item, "_broken", template)),
-				ItemModelUtils.plainModel(itemModelGenerators.createFlatItemModel(item, template))
-			);
-
-			ItemModel.Unbaked inHandModel = ItemModelUtils.conditional(
-				new ComponentMatches(new DataComponentPredicate.Single<>(DataComponentPredicates.DAMAGE, DamagePredicate.durability(MinMaxBounds.Ints.exactly(0)))),
-				ItemModelUtils.plainModel(ModelTemplates.SPEAR_IN_HAND.create(item, TextureMapping.layer0(TextureMapping.getItemTexture(item, "_in_hand_broken")), itemModelGenerators.modelOutput)),
-				ItemModelUtils.plainModel(ModelTemplates.SPEAR_IN_HAND.create(item, TextureMapping.layer0(TextureMapping.getItemTexture(item, "_in_hand")), itemModelGenerators.modelOutput))
-			);
-
-			itemModelGenerators.itemModelOutput.accept(item, ItemModelGenerators.createFlatModelDispatch(
-				flatModel,
-				inHandModel
-			), new ClientItem.Properties(true, false, 1.95F));
-			modelGenerated = true;
-		}*/
-
-		if (!modelGenerated){//If after everything above a model still hasn't been generated, then this item isn't a special case.
-			itemModelGenerators.generateBooleanDispatch(
-				item,
-				new ComponentMatches(new DataComponentPredicate.Single<>(DataComponentPredicates.DAMAGE, DamagePredicate.durability(MinMaxBounds.Ints.exactly(0)))),
-				ItemModelUtils.plainModel(itemModelGenerators.createFlatItemModel(item, "_broken", template)),
-				ItemModelUtils.plainModel(itemModelGenerators.createFlatItemModel(item, template))
-			);
-		}
+		itemModelGenerators.generateBooleanDispatch(
+			item,
+			new ComponentMatches(new DataComponentPredicate.Single<>(DataComponentPredicates.DAMAGE, DamagePredicate.durability(MinMaxBounds.Ints.exactly(0)))),
+			ItemModelUtils.plainModel(itemModelGenerators.createFlatItemModel(item, "_broken", template)),
+			ItemModelUtils.plainModel(itemModelGenerators.createFlatItemModel(item, template))
+		);
 	}
 
 
@@ -97,7 +90,8 @@ public class JadisMendedModelProvider extends FabricModelProvider {
 		generateBreakableItem(itemModelGenerators, Items.WOODEN_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
 		generateBreakableItem(itemModelGenerators, Items.WOODEN_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
 		generateBreakableItem(itemModelGenerators, Items.WOODEN_AXE, ModelTemplates.FLAT_HANDHELD_ITEM);
-		generateBreakableItem(itemModelGenerators, Items.WOODEN_SPEAR, ModelTemplates.FLAT_ITEM);
+
+		generateBreakableSpear(itemModelGenerators, Items.WOODEN_SPEAR, ModelTemplates.FLAT_ITEM);
 		//endregion
 
 

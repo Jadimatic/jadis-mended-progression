@@ -157,6 +157,24 @@ public class JadisMendedProgression implements ModInitializer {
 					))
 			);*/
 
+
+
+
+			context.modify(Items.WOODEN_SHOVEL, builder -> builder
+				.set(DataComponents.MAX_DAMAGE, 424)//This is the tool's durability.
+				.set(DataComponents.TOOL,
+					new Tool(
+						List.of(
+							Tool.Rule.deniesDrops(BuiltInRegistries.BLOCK.getOrThrow(ToolMaterial.WOOD.incorrectBlocksForDrops())),
+							Tool.Rule.minesAndDrops(BuiltInRegistries.BLOCK.getOrThrow(BlockTags.MINEABLE_WITH_SHOVEL), 2.0f)
+						),
+						1.0F,//NO TOUCHY THIS, IT ONLY EXISTS FOR THE METHOD TO FUNCTION!!!
+						1,//How much durability is lost per block mined.
+						true//Whether the tool can destroy blocks in creative, this is pretty much redundant, but still needs to exist.
+					))
+			);
+
+
 			FlammableBlockRegistry.getDefaultInstance().add(JadisMendedBlocks.CHARCOAL_BLOCK, 5, 5);
 
 
@@ -305,16 +323,18 @@ public class JadisMendedProgression implements ModInitializer {
 
 
 				// If the loot table is for seagrass
-				/*if (Blocks.SEAGRASS.getLootTable().orElseThrow().equals(key)) {
+				if (Blocks.SEAGRASS.getLootTable().orElseThrow().equals(key)) {
 					// Create a new loot pool that will hold the seagrass.
 					LootPool.Builder pool = LootPool.lootPool()
 						// Add the seagrass...
 						.add(LootItem.lootTableItem(Items.SEAGRASS)
-							.when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(items, ))).and(randomChance(0.25f))// And this roll succeeds.(~1 in every 4 fish.)
+							.when(
+								MatchTool.toolMatches(ItemPredicate.Builder.item().of(registries.lookupOrThrow(Registries.ITEM), JadisMendedTags.Items.SHEARS)).invert()
+								.and(randomChance(0.1f))// And this roll succeeds.
 							));
 					// Add the loot pool to the loot table
 					tableBuilder.withPool(pool);
-				}*/
+				}
 
 
 			}

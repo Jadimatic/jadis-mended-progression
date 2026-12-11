@@ -1,9 +1,12 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "building",
-  "ingredients": [
-    "minecraft:waxed_cut_copper_slab",
-    "minecraft:waxed_cut_copper_slab"
+  "key": {
+    "S": "minecraft:waxed_cut_copper_slab"
+  },
+  "pattern": [
+    "S",
+    "S"
   ],
   "result": {
     "id": "minecraft:waxed_cut_copper"

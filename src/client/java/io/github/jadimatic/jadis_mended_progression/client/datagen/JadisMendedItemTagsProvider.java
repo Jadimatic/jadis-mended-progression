@@ -12,6 +12,7 @@ import net.minecraft.references.ItemIds;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.concurrent.CompletableFuture;
@@ -59,6 +60,9 @@ public class JadisMendedItemTagsProvider extends FabricTagsProvider.ItemTagsProv
 		builder(JadisMendedTags.Items.BREAKABLE_ITEMS)
 			.add(ItemIds.WARPED_FUNGUS_ON_A_STICK)
 			.add(ItemIds.CARROT_ON_A_STICK);
+
+		builder(JadisMendedTags.Items.SHEARS)
+			.add(ItemIds.SHEARS);//Iron Shears.
 
 		builder(JadisMendedTags.Items.PLANT_FIBERS)
 			.addTag(ItemTags.LEAVES)

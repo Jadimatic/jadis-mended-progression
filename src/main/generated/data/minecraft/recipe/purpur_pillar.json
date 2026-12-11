@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": "minecraft:purpur_block"
+  },
+  "pattern": [
+    "B",
+    "B"
+  ],
+  "result": {
+    "count": 2,
+    "id": "minecraft:purpur_pillar"
+  }
+}
