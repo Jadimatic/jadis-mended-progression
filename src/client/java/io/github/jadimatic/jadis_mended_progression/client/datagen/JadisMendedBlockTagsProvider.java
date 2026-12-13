@@ -55,6 +55,8 @@ public class JadisMendedBlockTagsProvider extends FabricTagsProvider.BlockTagsPr
 			.add(JadisMendedBlockItemIds.CUT_IRON.block());
 
 		builder(JadisMendedTags.Blocks.VALID_FOR_CREEPER_SPAWN)
+			.add(BlockItemIds.MOSS_BLOCK.block())
+			.add(BlockItemIds.MOSS_CARPET.block())
 			.add(BlockItemIds.TUFF.block())
 			.add(BlockItemIds.STONE.block())
 			.add(BlockItemIds.GRAVEL.block())

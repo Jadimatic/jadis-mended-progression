@@ -433,6 +433,7 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 				List<Block> cutCopperStairList =  Blocks.CUT_COPPER_STAIRS.asList();
 				List<Block> copperBlockList =  Blocks.COPPER_BLOCK.asList();
 				List<Block> chiseledCopperList =  Blocks.CHISELED_COPPER.asList();
+				List<Block> copperTrapdoorList =  Blocks.COPPER_TRAPDOOR.asList();
 				for (int i = 0; i < copperBlockList.size(); ++i) {
 					//Loops through the list and obtains the values from the nested list to fill out the recipe
 					//Index 0 is the INPUT
@@ -480,6 +481,13 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 						.pattern("CC")
 						.define('C', cutCopperList.get(i).asItem())
 						.unlockedBy(getHasName(cutCopperList.get(i).asItem()), has(cutCopperList.get(i).asItem()))
+						.save(output);
+
+					shaped(RecipeCategory.BUILDING_BLOCKS, copperTrapdoorList.get(i), 2)
+						.pattern("IS")
+						.define('I', Items.COPPER_INGOT)
+						.define('S', cutCopperSlabList.get(i))
+						.unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
 						.save(output);
 				}
 				//endregion

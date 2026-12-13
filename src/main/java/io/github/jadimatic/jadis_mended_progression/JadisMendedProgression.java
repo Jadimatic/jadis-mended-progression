@@ -280,7 +280,7 @@ public class JadisMendedProgression implements ModInitializer {
 
 
 		//region Creeper Spawn Biome Bias
-		/*Predicate<BiomeSelectionContext> creeperBiomeBiasPredicate = (
+		Predicate<BiomeSelectionContext> creeperBiomeBiasPredicate = (
 			biomeSelectionContext) -> biomeSelectionContext.getBiomeKey().equals(Biomes.LUSH_CAVES);
 
 
@@ -300,7 +300,7 @@ public class JadisMendedProgression implements ModInitializer {
 		};
 
 		BiomeModifications.create(Identifier.fromNamespaceAndPath(JadisMendedProgression.MOD_ID, "lush_cave_creeper_bias"))
-			.add(ModificationPhase.REPLACEMENTS, creeperBiomeBiasPredicate, entityType);*/
+			.add(ModificationPhase.REPLACEMENTS, creeperBiomeBiasPredicate, entityType);
 		//endregion
 
 
@@ -328,10 +328,8 @@ public class JadisMendedProgression implements ModInitializer {
 					LootPool.Builder pool = LootPool.lootPool()
 						// Add the seagrass...
 						.add(LootItem.lootTableItem(Items.SEAGRASS)
-							.when(
-								MatchTool.toolMatches(ItemPredicate.Builder.item().of(registries.lookupOrThrow(Registries.ITEM), JadisMendedTags.Items.SHEARS)).invert()
-								.and(randomChance(0.1f))// And this roll succeeds.
-							));
+							.when(randomChance(0.9f)// If this roll succeeds...
+							)).when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(registries.lookupOrThrow(Registries.ITEM), JadisMendedTags.Items.SHEARS)).invert());// And the tool is anything besides shears.
 					// Add the loot pool to the loot table
 					tableBuilder.withPool(pool);
 				}

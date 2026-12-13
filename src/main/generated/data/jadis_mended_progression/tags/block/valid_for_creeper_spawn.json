@@ -1,5 +1,7 @@
 {
   "values": [
+    "minecraft:moss_block",
+    "minecraft:moss_carpet",
     "minecraft:tuff",
     "minecraft:stone",
     "minecraft:gravel",

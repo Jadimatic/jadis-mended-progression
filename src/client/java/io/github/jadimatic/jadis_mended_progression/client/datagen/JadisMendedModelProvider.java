@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.item.ClientItem;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.properties.conditional.Broken;
 import net.minecraft.client.renderer.item.properties.conditional.ComponentMatches;
+import net.minecraft.client.renderer.item.properties.conditional.FishingRodCast;
 import net.minecraft.core.component.predicates.DamagePredicate;
 import net.minecraft.core.component.predicates.DataComponentPredicate;
 import net.minecraft.core.component.predicates.DataComponentPredicates;
@@ -56,6 +57,24 @@ public class JadisMendedModelProvider extends FabricModelProvider {
 		), new ClientItem.Properties(true, false, 1.95F));
 	}
 
+	public void generateBreakableFishingRod(ItemModelGenerators itemModelGenerators, Item item) {
+
+
+
+
+
+
+		ItemModel.Unbaked cast = ItemModelUtils.plainModel(itemModelGenerators.createFlatItemModel(item, "_cast", ModelTemplates.FLAT_HANDHELD_ROD_ITEM));
+		ItemModel.Unbaked normal = ItemModelUtils.conditional(
+			new ComponentMatches(new DataComponentPredicate.Single<>(DataComponentPredicates.DAMAGE, DamagePredicate.durability(MinMaxBounds.Ints.exactly(0)))),
+			cast,//This may be good
+			ItemModelUtils.plainModel(itemModelGenerators.createFlatItemModel(item, ModelTemplates.FLAT_HANDHELD_ROD_ITEM))
+		);
+
+
+		itemModelGenerators.generateBooleanDispatch(item, new FishingRodCast(), cast, normal);
+	}
+
 	public void generateBreakableItem(ItemModelGenerators itemModelGenerators, Item item, ModelTemplate template){
 		itemModelGenerators.generateBooleanDispatch(
 			item,
@@ -90,8 +109,8 @@ public class JadisMendedModelProvider extends FabricModelProvider {
 		generateBreakableItem(itemModelGenerators, Items.WOODEN_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
 		generateBreakableItem(itemModelGenerators, Items.WOODEN_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
 		generateBreakableItem(itemModelGenerators, Items.WOODEN_AXE, ModelTemplates.FLAT_HANDHELD_ITEM);
-
 		generateBreakableSpear(itemModelGenerators, Items.WOODEN_SPEAR, ModelTemplates.FLAT_ITEM);
+		generateBreakableFishingRod(itemModelGenerators, Items.FISHING_ROD);
 		//endregion
 
 
