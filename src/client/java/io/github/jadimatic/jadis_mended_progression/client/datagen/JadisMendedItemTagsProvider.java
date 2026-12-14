@@ -64,6 +64,12 @@ public class JadisMendedItemTagsProvider extends FabricTagsProvider.ItemTagsProv
 		builder(JadisMendedTags.Items.SHEARS)
 			.add(ItemIds.SHEARS);//Iron Shears.
 
+		builder(JadisMendedTags.Items.LIGHTWEIGHT_REPAIRABLES)
+			.add(ItemIds.BOW)
+			.add(ItemIds.CROSSBOW)
+			.add(ItemIds.FISHING_ROD)
+			.addTag(ItemTags.WOODEN_TOOL_MATERIALS);
+
 		builder(JadisMendedTags.Items.PLANT_FIBERS)
 			.addTag(ItemTags.LEAVES)
 			.add(BlockItemIds.VINE)
