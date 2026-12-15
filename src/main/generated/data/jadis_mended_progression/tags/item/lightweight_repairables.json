@@ -1,0 +1,8 @@
+{
+  "values": [
+    "minecraft:bow",
+    "minecraft:crossbow",
+    "minecraft:fishing_rod",
+    "#jadis_mended_progression:wooden_tools"
+  ]
+}

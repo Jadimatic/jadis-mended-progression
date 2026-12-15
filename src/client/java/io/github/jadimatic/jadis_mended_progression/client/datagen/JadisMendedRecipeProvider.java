@@ -59,6 +59,14 @@ public class JadisMendedRecipeProvider extends FabricRecipeProvider {
 					.unlockedBy(getHasName(Items.LADDER), has(Items.LADDER))
 					.save(output, "sticks_from_ladder");
 
+				shapeless(RecipeCategory.MISC, Items.DYE.green(), 2)
+					.requires(Items.DYE.blue())
+					.requires(Items.DYE.yellow())
+					.unlockedBy(getHasName(Items.DYE.yellow()), has(Items.DYE.yellow()))
+					.unlockedBy(getHasName(Items.DYE.blue()), has(Items.DYE.blue()))
+					.save(output, "green_dye_from_blue_and_yellow_dye");
+
+
 				shaped(RecipeCategory.MISC, JadisMendedBlocks.CHARCOAL_BLOCK)
 					.pattern("CCC")
 					.pattern("CCC")

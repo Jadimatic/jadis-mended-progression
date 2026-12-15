@@ -6,9 +6,12 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
+import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import io.github.jadimatic.jadis_mended_progression.item.component.JadisMendedDataComponents;
+import io.github.jadimatic.jadis_mended_progression.references.JadisMendedTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
@@ -16,13 +19,17 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import org.spongepowered.asm.mixin.Debug;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.function.BiConsumer;
 
+@Debug(export = true)
 @Mixin(AnvilMenu.class)
 public class AnvilMenuMixin {
 
@@ -62,7 +69,9 @@ public class AnvilMenuMixin {
 
 	//@Definition(id = "namingCost", local = @Local(type = int.class, name = "namingCost"))
 	@ModifyExpressionValue(method = "createResult", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(JJJ)J"))
-	long removeAnvilTax(long original, @Local(name = "namingCost") int namingCost){
+	long removeAnvilTax(long original, @Local(name = "namingCost") int namingCost, @Share("namingCostRef") LocalIntRef namingCostRef){
+		namingCostRef.set(namingCost);//Saves the value of namingCost.
+
 		return namingCost; }//Returns the namingCost value so nothing else will cost experience. We can add other things to this return later if we want them to also cost experience.
 
 
@@ -84,6 +93,10 @@ public class AnvilMenuMixin {
 		return 0;//This may be redundant, but we'll cross that bridge when we get to it.
 	}
 
+	@Inject(method = "createResult", at = @At("TAIL"))
+	private void getOnlyRenamingBoolean(CallbackInfo ci){
+		//onlyRenaming.set(this.onlyRenaming);//Saves the value of "onlyRenaming" at the end of "createResult".
+	}
 
 	@Unique
 	private static final ScopedValue<ItemStack> CARRIED_PARAM = ScopedValue.newInstance();
@@ -91,14 +104,10 @@ public class AnvilMenuMixin {
 	@Unique
 	private static final ScopedValue<Boolean> ONLY_RENAMING_PARAM = ScopedValue.newInstance();
 
-
-
 	@WrapOperation(method = "onTake", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/ContainerLevelAccess;execute(Ljava/util/function/BiConsumer;)V"))
-	void passCarriedToLambda(ContainerLevelAccess instance, BiConsumer<Level, BlockPos> action, Operation<Void> original, Player player, ItemStack carried){
+	void passParamsToLambda(ContainerLevelAccess instance, BiConsumer<Level, BlockPos> action, Operation<Void> original, Player player, ItemStack carried){
 		ScopedValue.where(CARRIED_PARAM, carried).where(ONLY_RENAMING_PARAM, this.onlyRenaming).run(() -> original.call(instance, action));
 	}
-
-
 
 	@Definition(id = "state", local = @Local(type = BlockState.class, name = "state"))
 	@Definition(id = "is", method = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/tags/TagKey;)Z")
@@ -111,7 +120,7 @@ public class AnvilMenuMixin {
 			boolean onlyRenaming = ONLY_RENAMING_PARAM.get();
 			// All the method's code must be inside this body to access "carried" from the "onTake" method.
 
-			if(carried.is(ItemTags.AXES) || onlyRenaming){
+			if(carried.is(JadisMendedTags.Items.LIGHTWEIGHT_REPAIRABLES) || onlyRenaming){
 				return false;
 			}
 			else {return original;}
