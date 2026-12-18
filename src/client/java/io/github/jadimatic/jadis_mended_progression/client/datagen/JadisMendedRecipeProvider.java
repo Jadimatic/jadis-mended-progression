@@ -2,6 +2,7 @@ package io.github.jadimatic.jadis_mended_progression.client.datagen;
 
 import io.github.jadimatic.jadis_mended_progression.block.JadisMendedBlocks;
 import io.github.jadimatic.jadis_mended_progression.item.JadisMendedItems;
+import io.github.jadimatic.jadis_mended_progression.references.JadisMendedBlockItemIds;
 import io.github.jadimatic.jadis_mended_progression.references.JadisMendedTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -83,10 +84,32 @@ public class JadisMendedRecipeProvider extends FabricRecipeProvider {
 					.save(output);
 
 				shaped(RecipeCategory.BUILDING_BLOCKS, JadisMendedBlocks.CHISELED_IRON, 2)
+					.pattern("SS")
+					.pattern("SS")
+					.define('S', JadisMendedBlocks.CUT_IRON_SLAB)
+					.unlockedBy(getHasName(JadisMendedBlocks.CUT_IRON_SLAB), has(JadisMendedBlocks.CUT_IRON_SLAB))
+					.save(output);
+
+				shapeless(RecipeCategory.BUILDING_BLOCKS, JadisMendedBlocks.CUT_IRON_SLAB, 2)
+					.requires(JadisMendedBlocks.CHISELED_IRON)
+					.unlockedBy(getHasName(JadisMendedBlocks.CHISELED_IRON), has(JadisMendedBlocks.CHISELED_IRON))
+					.save(output, "cut_iron_slabs_from_chiseled_block");
+
+				shaped(RecipeCategory.BUILDING_BLOCKS, JadisMendedBlocks.CUT_IRON_STAIRS, 4)
 					.pattern("I")
-					.pattern("I")
+					.pattern("II")
 					.define('I', JadisMendedBlocks.CUT_IRON)
-					.unlockedBy(getHasName(Items.IRON_BLOCK), has(Items.IRON_BLOCK))
+					.unlockedBy(getHasName(JadisMendedBlocks.CUT_IRON), has(JadisMendedBlocks.CUT_IRON))
+					.save(output);
+
+				shapeless(RecipeCategory.BUILDING_BLOCKS, JadisMendedBlocks.CUT_IRON, 3)
+					.requires(JadisMendedBlocks.CUT_IRON_STAIRS, 4)
+					.unlockedBy(getHasName(JadisMendedBlocks.CUT_IRON_STAIRS), has(JadisMendedBlocks.CUT_IRON_STAIRS))
+					.save(output, "cut_iron_from_stairs");
+
+				shapeless(RecipeCategory.BUILDING_BLOCKS, JadisMendedBlocks.CUT_IRON_SLAB, 2)
+					.requires(JadisMendedBlocks.CUT_IRON)
+					.unlockedBy(getHasName(JadisMendedBlocks.CUT_IRON), has(JadisMendedBlocks.CUT_IRON))
 					.save(output);
 
 				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, JadisMendedBlocks.CUT_IRON,Items.IRON_BLOCK, 4);

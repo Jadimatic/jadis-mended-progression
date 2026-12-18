@@ -32,6 +32,8 @@ public class JadisMendedModelProvider extends FabricModelProvider {
     public void generateBlockStateModels(@NonNull BlockModelGenerators blockModelGenerators) {
 		blockModelGenerators.createTrivialCube(JadisMendedBlocks.CHARCOAL_BLOCK);
 		blockModelGenerators.createTrivialCube(JadisMendedBlocks.CUT_IRON);
+		blockModelGenerators.createTrivialCube(JadisMendedBlocks.CUT_IRON_STAIRS);
+		blockModelGenerators.createTrivialCube(JadisMendedBlocks.CUT_IRON_SLAB);
 		blockModelGenerators.createTrivialCube(JadisMendedBlocks.CHISELED_IRON);
 		blockModelGenerators.createTrivialCube(JadisMendedBlocks.TIN_ORE);
 		blockModelGenerators.createTrivialCube(JadisMendedBlocks.DEEPSLATE_TIN_ORE);

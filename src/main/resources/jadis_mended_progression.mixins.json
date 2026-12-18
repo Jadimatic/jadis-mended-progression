@@ -12,6 +12,7 @@
     "world.entity.animal.equine.AbstractHorseMixin",
     "world.entity.monster.zombie.ZombieMixin",
     "world.entity.player.PlayerMixin",
+    "world.entity.projectile.FireworkRocketEntityMixin",
     "world.inventory.AnvilMenuMixin",
     "world.item.FishingRodItemMixin",
     "world.item.ItemStackMixin",

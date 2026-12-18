@@ -71,11 +71,6 @@ public class JadisMendedItems {
 			output.insertAfter(JadisMendedItems.BRONZE_AXE, BRONZE_HOE);
 		});
 
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(output -> {
-
-			output.insertAfter(Items.COAL_BLOCK, JadisMendedBlocks.CHARCOAL_BLOCK);
-		});
-
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output -> {
 
 			output.insertAfter(Items.COPPER_ORE, JadisMendedBlocks.TIN_ORE);
@@ -149,7 +144,10 @@ public class JadisMendedItems {
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(output -> {
 			output.insertAfter(Items.IRON_BLOCK, JadisMendedBlocks.CHISELED_IRON);
+			output.insertAfter(Items.COAL_BLOCK, JadisMendedBlocks.CHARCOAL_BLOCK);
 			output.insertAfter(JadisMendedBlocks.CHISELED_IRON, JadisMendedBlocks.CUT_IRON);
+			output.insertAfter(JadisMendedBlocks.CUT_IRON, JadisMendedBlocks.CUT_IRON_STAIRS);
+			output.insertAfter(JadisMendedBlocks.CUT_IRON_STAIRS, JadisMendedBlocks.CUT_IRON_SLAB);
 		});
     }
 

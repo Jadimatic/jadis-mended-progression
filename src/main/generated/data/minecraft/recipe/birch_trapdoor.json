@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "H": "minecraft:stick",
+    "M": "minecraft:birch_planks"
+  },
+  "pattern": [
+    "HMM"
+  ],
+  "result": {
+    "count": 2,
+    "id": "minecraft:birch_trapdoor"
+  }
+}

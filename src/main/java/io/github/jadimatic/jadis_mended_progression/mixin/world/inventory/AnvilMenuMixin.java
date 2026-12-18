@@ -93,9 +93,9 @@ public class AnvilMenuMixin {
 		return 0;//This may be redundant, but we'll cross that bridge when we get to it.
 	}
 
-	@Inject(method = "createResult", at = @At("TAIL"))
-	private void getOnlyRenamingBoolean(CallbackInfo ci){
-		//onlyRenaming.set(this.onlyRenaming);//Saves the value of "onlyRenaming" at the end of "createResult".
+	@Inject(method = "onTake", at = @At("HEAD"))
+	private void getOnlyRenamingBoolean(CallbackInfo ci, @Share("onlyRenaming") LocalBooleanRef onlyRenaming){
+		onlyRenaming.set(this.onlyRenaming);//Saves the value of "onlyRenaming" at the start of "onTake".
 	}
 
 	@Unique
@@ -105,8 +105,8 @@ public class AnvilMenuMixin {
 	private static final ScopedValue<Boolean> ONLY_RENAMING_PARAM = ScopedValue.newInstance();
 
 	@WrapOperation(method = "onTake", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/ContainerLevelAccess;execute(Ljava/util/function/BiConsumer;)V"))
-	void passParamsToLambda(ContainerLevelAccess instance, BiConsumer<Level, BlockPos> action, Operation<Void> original, Player player, ItemStack carried){
-		ScopedValue.where(CARRIED_PARAM, carried).where(ONLY_RENAMING_PARAM, this.onlyRenaming).run(() -> original.call(instance, action));
+	void passParamsToLambda(ContainerLevelAccess instance, BiConsumer<Level, BlockPos> action, Operation<Void> original, Player player, ItemStack carried, @Share("onlyRenaming") LocalBooleanRef onlyRenaming){
+		ScopedValue.where(CARRIED_PARAM, carried).where(ONLY_RENAMING_PARAM, onlyRenaming.get()).run(() -> original.call(instance, action));
 	}
 
 	@Definition(id = "state", local = @Local(type = BlockState.class, name = "state"))

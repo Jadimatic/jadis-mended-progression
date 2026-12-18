@@ -14,6 +14,7 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import java.util.concurrent.CompletableFuture;
 
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.level.storage.loot.functions.SetContainerLootTable;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
@@ -73,6 +74,28 @@ public class JadisMendedBlockLootTableProvider extends ModBlockLootSubProvider {
 				.withPool(
 					new LootPool.Builder().when(hasItemTag(ItemTags.SHOVELS).invert())
 						.add(LootItem.lootTableItem(Items.DIRT))
+				)
+		);
+
+		add(//Makes farmland blocks drop itself when using a shovel and dirt when not.
+			Blocks.FARMLAND,
+			LootTable.lootTable()
+				.withPool(
+					new LootPool.Builder().when(hasItemTag(ItemTags.SHOVELS))
+						.add(LootItem.lootTableItem(Items.FARMLAND))
+				)
+				.withPool(
+					new LootPool.Builder().when(hasItemTag(ItemTags.SHOVELS).invert())
+						.add(LootItem.lootTableItem(Items.DIRT))
+				)
+		);
+
+		add(//Makes suspicious gravel drop itself when using a shovel.
+			Blocks.SUSPICIOUS_GRAVEL,
+			LootTable.lootTable()
+				.withPool(
+					new LootPool.Builder().when(hasItemTag(ItemTags.SHOVELS))
+						.add(LootItem.lootTableItem(Items.SUSPICIOUS_GRAVEL))//Fix this, it currently doesn't retain loot.
 				)
 		);
 

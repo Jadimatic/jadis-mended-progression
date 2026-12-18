@@ -1,7 +1,5 @@
 package io.github.jadimatic.jadis_mended_progression.client.datagen;
 
-import io.github.jadimatic.jadis_mended_progression.block.JadisMendedBlocks;
-import io.github.jadimatic.jadis_mended_progression.item.JadisMendedItems;
 import io.github.jadimatic.jadis_mended_progression.references.JadisMendedTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -16,13 +14,10 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.HoneycombItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WeatheringCopper;
-import net.minecraft.world.level.block.WeatheringCopperCollection;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
@@ -261,6 +256,40 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 				}
 				//endregion
 
+				//region Generate Most Trapdoor Recipes
+				ArrayList<ArrayList<Item>> trapdoorGenerateList = new ArrayList<>();
+				//Argument one is the INPUT item, Argument 2 is the OUTPUT item
+				//Argument 3 is the list to add it to! This is important depending on the kind of recipe to be generated!
+				createItemList(Items.STICK, Items.OAK_PLANKS, Items.OAK_TRAPDOOR, trapdoorGenerateList);
+				createItemList(Items.STICK, Items.SPRUCE_PLANKS, Items.SPRUCE_TRAPDOOR, trapdoorGenerateList);
+				createItemList(Items.STICK, Items.BIRCH_PLANKS, Items.BIRCH_TRAPDOOR, trapdoorGenerateList);
+				createItemList(Items.STICK, Items.JUNGLE_PLANKS, Items.JUNGLE_TRAPDOOR, trapdoorGenerateList);
+				createItemList(Items.STICK, Items.ACACIA_PLANKS, Items.ACACIA_TRAPDOOR, trapdoorGenerateList);
+				createItemList(Items.STICK, Items.DARK_OAK_PLANKS, Items.DARK_OAK_TRAPDOOR, trapdoorGenerateList);
+				createItemList(Items.STICK, Items.MANGROVE_PLANKS, Items.MANGROVE_TRAPDOOR, trapdoorGenerateList);
+				createItemList(Items.STICK, Items.CHERRY_PLANKS, Items.CHERRY_TRAPDOOR, trapdoorGenerateList);
+				createItemList(Items.STICK, Items.PALE_OAK_PLANKS, Items.PALE_OAK_TRAPDOOR, trapdoorGenerateList);
+				createItemList(Items.STICK, Items.POPLAR_PLANKS, Items.POPLAR_TRAPDOOR, trapdoorGenerateList);
+				createItemList(Items.STICK, Items.BAMBOO_PLANKS, Items.BAMBOO_TRAPDOOR, trapdoorGenerateList);
+				createItemList(Items.STICK, Items.CRIMSON_PLANKS, Items.CRIMSON_TRAPDOOR, trapdoorGenerateList);
+				createItemList(Items.STICK, Items.WARPED_PLANKS, Items.WARPED_TRAPDOOR, trapdoorGenerateList);
+				createItemList(Items.IRON_INGOT, Items.IRON_BLOCK, Items.IRON_TRAPDOOR, trapdoorGenerateList);
+
+				//Loops through the list initialized above and mass registers the recipes
+				for (ArrayList<Item> gottenTrapdoorList : trapdoorGenerateList) {
+					//Loops through the list and obtains the values from the nested list to fill out the recipe
+					//Index 0 is the first INPUT
+					//Index 1 is the second INPUT
+					//Index 2 is the OUTPUT
+					shaped(RecipeCategory.REDSTONE, gottenTrapdoorList.get(2), 2)
+						.pattern("HMM")
+						.define('M', gottenTrapdoorList.get(1))
+						.define('H', gottenTrapdoorList.get(0))
+						.unlockedBy(getHasName(gottenTrapdoorList.get(1)), has(gottenTrapdoorList.get(1)))
+						.save(output);
+				}
+				//endregion
+
 				//region Generate Most Stair Recipes
 				ArrayList<ArrayList<Item>> stairGenerateList = new ArrayList<>();
 				//Argument one is the INPUT item, Argument 2 is the OUTPUT item
@@ -489,6 +518,15 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 						.define('S', cutCopperSlabList.get(i))
 						.unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
 						.save(output);
+
+					shaped(RecipeCategory.BUILDING_BLOCKS, cutCopperSlabList.get(i))
+						.pattern("D")
+						.pattern("D")
+						.define('D', copperTrapdoorList.get(i))
+						.unlockedBy(getHasName(copperTrapdoorList.get(i)), has(copperTrapdoorList.get(i)))
+						.save(output, getWeatheringName(cutCopperSlabList.get(i)) + "_" + "cut_copper_slab_from_trapdoors");
+
+
 				}
 				//endregion
 
@@ -614,7 +652,7 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 					shapeless(RecipeCategory.BUILDING_BLOCKS, gottenChiseledList.get(0), 2)//Reverse recipe.
 						.requires(gottenChiseledList.get(1))
 						.unlockedBy(getHasName(gottenChiseledList.get(1)), has(gottenChiseledList.get(1)))
-						.save(output, gottenChiseledList.get(0).toString() + "_from_chiseled_block");
+						.save(output, gottenChiseledList.get(0).toString() + "s_from_chiseled_block");
 				}
 				//endregion
 
@@ -635,14 +673,32 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 	}
 
 	public void createTwoItemList(Item input, Item output, ArrayList<ArrayList<Item>> list) {
-		ArrayList<Item> twoitemlist = new ArrayList<>();
+		ArrayList<Item> twoItemList = new ArrayList<>();
 		//Adds an input to the list
-		twoitemlist.add(input);
+		twoItemList.add(input);
 		//Adds an output to the list
-		twoitemlist.add(output);
+		twoItemList.add(output);
 		//Adds the new list to the given list (nested)
-		list.add(twoitemlist);
+		list.add(twoItemList);
 	}
+
+	public void createItemList(Item item0, Item item1, ArrayList<ArrayList<Item>> list) {
+		ArrayList<Item> itemList = new ArrayList<>();
+		itemList.add(item0);
+		itemList.add(item1);
+		//Adds the new list to the given list (nested)
+		list.add(itemList);
+	}
+
+	public void createItemList(Item item0, Item item1, Item item2, ArrayList<ArrayList<Item>> list) {
+		ArrayList<Item> itemList = new ArrayList<>();
+		itemList.add(item0);
+		itemList.add(item1);
+		itemList.add(item2);
+		//Adds the new list to the given list (nested)
+		list.add(itemList);
+	}
+
 
 	@Override
 	protected Identifier getRecipeIdentifier(Identifier identifier) {

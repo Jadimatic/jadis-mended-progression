@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": "minecraft:waxed_weathered_copper_trapdoor"
+  },
+  "pattern": [
+    "D",
+    "D"
+  ],
+  "result": {
+    "id": "minecraft:waxed_weathered_cut_copper_slab"
+  }
+}

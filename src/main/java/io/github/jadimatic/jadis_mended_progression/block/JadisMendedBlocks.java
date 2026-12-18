@@ -13,10 +13,7 @@ import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DropExperienceBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -53,6 +50,11 @@ public class JadisMendedBlocks {
 			.sound(SoundType.IRON)
 		), properties -> properties//Defines block item properties.
 	);
+
+	public static final Block CUT_IRON_STAIRS = Blocks.registerStair(JadisMendedBlockItemIds.CUT_IRON_STAIRS, CUT_IRON);
+	public static final Block CUT_IRON_SLAB = Blocks.registerSlab(JadisMendedBlockItemIds.CUT_IRON_SLAB, CUT_IRON);
+
+
 
 	public static final Block CHISELED_IRON = registerBlock(JadisMendedBlockItemIds.CHISELED_IRON,
 		properties -> new Block(properties//Defines block properties.

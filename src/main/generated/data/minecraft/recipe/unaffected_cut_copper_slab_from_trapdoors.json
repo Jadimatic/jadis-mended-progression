@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": "minecraft:copper_trapdoor"
+  },
+  "pattern": [
+    "D",
+    "D"
+  ],
+  "result": {
+    "id": "minecraft:cut_copper_slab"
+  }
+}
