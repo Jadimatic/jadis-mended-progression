@@ -2,11 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "I": "jadis_mended_progression:cut_iron"
+    "S": "jadis_mended_progression:cut_iron_slab"
   },
   "pattern": [
-    "I",
-    "I"
+    "SS",
+    "SS"
   ],
   "result": {
     "count": 2,

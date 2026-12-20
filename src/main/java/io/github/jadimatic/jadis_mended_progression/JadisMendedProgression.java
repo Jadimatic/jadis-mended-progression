@@ -46,10 +46,12 @@ import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Repairable;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.SpawnData;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.MobSpawnSettings;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -66,6 +68,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
@@ -143,7 +146,7 @@ public class JadisMendedProgression implements ModInitializer {
 
 
 		DefaultItemComponentEvents.MODIFY.register(context -> {
-			/*context.modify(Items.WOODEN_PICKAXE, builder -> builder //This is example code for how to make a tool unbreakable.
+			context.modify(Items.WOODEN_PICKAXE, builder -> builder //This is example code for how to make a tool unbreakable.
 				.set(DataComponents.MAX_DAMAGE, 0)//This is the tool's durability
 				.set(DataComponents.TOOL,
 					new Tool(
@@ -155,7 +158,7 @@ public class JadisMendedProgression implements ModInitializer {
 						1,//How much durability is lost per block mined.
 						true//Whether the tool can destroy blocks in creative, this is pretty much redundant, but still needs to exist.
 					))
-			);*/
+			);
 
 
 
@@ -174,11 +177,17 @@ public class JadisMendedProgression implements ModInitializer {
 					))
 			);
 
+			/*context.modify(Items.SHEARS, builder -> builder
+				.set(DataComponents.MAX_DAMAGE, 424)//This is the tool's durability.
+				.set(DataComponents.REPAIRABLE,
+					new Repairable())
+			);*/
+
 
 			FlammableBlockRegistry.getDefaultInstance().add(JadisMendedBlocks.CHARCOAL_BLOCK, 5, 5);
 
 
-			context.modify(Items.STONE_PICKAXE, builder -> builder.set(DataComponents.TOOL,
+			/*context.modify(Items.STONE_PICKAXE, builder -> builder.set(DataComponents.TOOL,
 				new Tool(
 					List.of(
 						Tool.Rule.deniesDrops(BuiltInRegistries.BLOCK.getOrThrow(ToolMaterial.STONE.incorrectBlocksForDrops())),
@@ -187,8 +196,7 @@ public class JadisMendedProgression implements ModInitializer {
 					1.0F,
 					1,
 					true
-				)));
-
+				)));*/
 
 			context.modify(Items.ELYTRA, builder -> builder
 				.set(JadisMendedDataComponents.REPAIR_AMOUNT, 0.50f)
@@ -304,13 +312,13 @@ public class JadisMendedProgression implements ModInitializer {
 		//endregion
 
 
-
-
-
 		//region Modified Block Tables
 		LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
 			// If the loot table is not overridden by a user...
 			if(source.isBuiltin()){
+				int plantFiberDropSize = 1;
+				float dropPlantFiberChance = 0.125F;//Same odds as short and tall grass.
+
 				// If the loot table is for a chiseled bookshelf
 				if (Blocks.CHISELED_BOOKSHELF.getLootTable().orElseThrow().equals(key)) {
 					// Create a new loot pool that will hold the bookshelf.
@@ -322,23 +330,49 @@ public class JadisMendedProgression implements ModInitializer {
 				}
 
 
+				//region Plant Fiber Drops
+				ArrayList<Block> plantFiberBlockList = new ArrayList<>();
+				plantFiberBlockList.add(Blocks.OAK_LEAVES);
+				plantFiberBlockList.add(Blocks.SPRUCE_LEAVES);
+				plantFiberBlockList.add(Blocks.BIRCH_LEAVES);
+				plantFiberBlockList.add(Blocks.JUNGLE_LEAVES);
+				plantFiberBlockList.add(Blocks.ACACIA_LEAVES);
+				plantFiberBlockList.add(Blocks.DARK_OAK_LEAVES);
+				plantFiberBlockList.add(Blocks.MANGROVE_LEAVES);
+				plantFiberBlockList.add(Blocks.AZALEA_LEAVES);
+				plantFiberBlockList.add(Blocks.FLOWERING_AZALEA_LEAVES);
+				plantFiberBlockList.add(Blocks.SEAGRASS);
+				plantFiberBlockList.add(Blocks.TALL_SEAGRASS);
+				for (Block blocks : plantFiberBlockList) {
+					Item blockItem = blocks.asItem();
+					if(blocks.equals(Blocks.TALL_SEAGRASS)){plantFiberDropSize = 2; blockItem = Blocks.SEAGRASS.asItem();}
+					if (blocks.getLootTable().orElseThrow().equals(key)) {
+						// Create a new loot pool that will hold the item.
+						LootPool.Builder pool = LootPool.lootPool()
+							// Add the item...
+							.add(LootItem.lootTableItem(blockItem).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(plantFiberDropSize)))
+								.when(randomChance(dropPlantFiberChance)// If this roll succeeds...
+								)).when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(registries.lookupOrThrow(Registries.ITEM), JadisMendedTags.Items.SHEARS)).invert());// And the tool is anything besides shears.
+						// Add the loot pool to the loot table
+						tableBuilder.withPool(pool);
+					}
+				}
+				//endregion
+
 				// If the loot table is for seagrass
-				if (Blocks.SEAGRASS.getLootTable().orElseThrow().equals(key)) {
+				/*if (Blocks.SEAGRASS.getLootTable().orElseThrow().equals(key)) {
 					// Create a new loot pool that will hold the seagrass.
 					LootPool.Builder pool = LootPool.lootPool()
 						// Add the seagrass...
 						.add(LootItem.lootTableItem(Items.SEAGRASS)
-							.when(randomChance(0.9f)// If this roll succeeds...
+							.when(randomChance(dropPlantFiberChance)// If this roll succeeds...
 							)).when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(registries.lookupOrThrow(Registries.ITEM), JadisMendedTags.Items.SHEARS)).invert());// And the tool is anything besides shears.
 					// Add the loot pool to the loot table
 					tableBuilder.withPool(pool);
-				}
+				}*/
 
 
 			}
-
-
-
 		});
 
 		LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> {

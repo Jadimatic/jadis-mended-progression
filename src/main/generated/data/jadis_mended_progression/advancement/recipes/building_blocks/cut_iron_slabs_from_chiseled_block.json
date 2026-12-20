@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_chiseled_polished_blackstone": {
+    "has_chiseled_iron": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:chiseled_polished_blackstone"
+            "items": "jadis_mended_progression:chiseled_iron"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "minecraft:polished_blackstone_slab_from_chiseled_block"
+        "recipes": "jadis_mended_progression:cut_iron_slabs_from_chiseled_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_chiseled_polished_blackstone"
+      "has_chiseled_iron"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:polished_blackstone_slab_from_chiseled_block"
+      "jadis_mended_progression:cut_iron_slabs_from_chiseled_block"
     ]
   }
 }

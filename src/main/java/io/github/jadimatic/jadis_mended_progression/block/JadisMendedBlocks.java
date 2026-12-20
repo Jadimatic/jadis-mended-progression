@@ -51,8 +51,34 @@ public class JadisMendedBlocks {
 		), properties -> properties//Defines block item properties.
 	);
 
-	public static final Block CUT_IRON_STAIRS = Blocks.registerStair(JadisMendedBlockItemIds.CUT_IRON_STAIRS, CUT_IRON);
-	public static final Block CUT_IRON_SLAB = Blocks.registerSlab(JadisMendedBlockItemIds.CUT_IRON_SLAB, CUT_IRON);
+	/*public static final Block CUT_IRON_STAIRS = registerBlock(JadisMendedBlockItemIds.CUT_IRON_STAIRS,
+		properties -> new StairBlock(CUT_IRON.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CUT_IRON)//Makes this block inherit properties from CUT_IRON.
+		), properties -> properties//Defines block item properties.
+	);
+
+	public static final Block CUT_IRON_SLAB = registerBlock(JadisMendedBlockItemIds.CUT_IRON_SLAB,
+		properties -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CUT_IRON)//Makes this block inherit properties from CUT_IRON.
+		), properties -> properties//Defines block item properties.
+	);*/
+
+
+
+
+	public static final Block CUT_IRON_STAIRS = registerBlock(JadisMendedBlockItemIds.CUT_IRON_STAIRS,
+		properties -> new StairBlock(CUT_IRON.defaultBlockState(), properties//Makes this block inherit properties from CUT_IRON.
+		),
+		properties -> properties,//Defines block item properties. This is currently just here by necessity.
+		BlockBehaviour.Properties.ofFullCopy(CUT_IRON)
+
+	);
+
+	public static final Block CUT_IRON_SLAB = registerBlock(JadisMendedBlockItemIds.CUT_IRON_SLAB,
+		SlabBlock::new,
+		properties -> properties,//Defines block item properties. This is currently just here by necessity.
+		BlockBehaviour.Properties.ofFullCopy(CUT_IRON)//Makes this block inherit properties from CUT_IRON.
+
+	);
+
 
 
 

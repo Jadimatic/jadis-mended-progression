@@ -96,7 +96,7 @@ public class JadisMendedRecipeProvider extends FabricRecipeProvider {
 					.save(output, "cut_iron_slabs_from_chiseled_block");
 
 				shaped(RecipeCategory.BUILDING_BLOCKS, JadisMendedBlocks.CUT_IRON_STAIRS, 4)
-					.pattern("I")
+					.pattern("I ")
 					.pattern("II")
 					.define('I', JadisMendedBlocks.CUT_IRON)
 					.unlockedBy(getHasName(JadisMendedBlocks.CUT_IRON), has(JadisMendedBlocks.CUT_IRON))
@@ -106,6 +106,13 @@ public class JadisMendedRecipeProvider extends FabricRecipeProvider {
 					.requires(JadisMendedBlocks.CUT_IRON_STAIRS, 4)
 					.unlockedBy(getHasName(JadisMendedBlocks.CUT_IRON_STAIRS), has(JadisMendedBlocks.CUT_IRON_STAIRS))
 					.save(output, "cut_iron_from_stairs");
+
+				shaped(RecipeCategory.BUILDING_BLOCKS, JadisMendedBlocks.CUT_IRON)
+					.pattern("S")
+					.pattern("S")
+					.define('S', JadisMendedBlocks.CUT_IRON_SLAB)
+					.unlockedBy(getHasName(JadisMendedBlocks.CUT_IRON_SLAB), has(JadisMendedBlocks.CUT_IRON_SLAB))
+					.save(output, "cut_iron_from_slabs");
 
 				shapeless(RecipeCategory.BUILDING_BLOCKS, JadisMendedBlocks.CUT_IRON_SLAB, 2)
 					.requires(JadisMendedBlocks.CUT_IRON)

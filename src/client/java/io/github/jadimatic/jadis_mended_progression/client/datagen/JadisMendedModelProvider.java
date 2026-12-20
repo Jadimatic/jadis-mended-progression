@@ -8,7 +8,10 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
 import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.renderer.item.ClientItem;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.properties.conditional.Broken;
@@ -17,23 +20,68 @@ import net.minecraft.client.renderer.item.properties.conditional.FishingRodCast;
 import net.minecraft.core.component.predicates.DamagePredicate;
 import net.minecraft.core.component.predicates.DataComponentPredicate;
 import net.minecraft.core.component.predicates.DataComponentPredicates;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.NonNull;
 
+import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+
 public class JadisMendedModelProvider extends FabricModelProvider {
-    public JadisMendedModelProvider(FabricPackOutput output) {
+	public JadisMendedModelProvider(FabricPackOutput output/*, Consumer<BlockModelDefinitionGenerator> blockStateOutput, BiConsumer<Identifier, ModelInstance> modelOutput, Map<ModelTemplate, Identifier> models, TextureMapping mapping*/) {
         super(output);
+		/*this.blockStateOutput = blockStateOutput;
+		this.modelOutput = modelOutput;
+		this.models = models;
+		this.mapping = mapping;*/
     }
+
+	/*public final Consumer<BlockModelDefinitionGenerator> blockStateOutput;
+	public final BiConsumer<Identifier, ModelInstance> modelOutput;
+	private final Map<ModelTemplate, Identifier> models;
+	private final TextureMapping mapping;
+
+	private Identifier createUniqueModel(final ModelTemplate modelTemplate, final Block block) {
+		return (Identifier)this.models.computeIfAbsent(modelTemplate, (template) -> template.create(block, this.mapping, this.modelOutput));
+	}
+
+	public BlockModelGenerators.BlockFamilyProvider uniqueStairs(final Block stairs) {
+		MultiVariant inner = BlockModelGenerators.plainVariant(this.createUniqueModel(ModelTemplates.STAIRS_INNER, stairs));
+		Identifier straight = this.createUniqueModel(ModelTemplates.STAIRS_STRAIGHT, stairs);
+		MultiVariant outer = BlockModelGenerators.plainVariant(this.createUniqueModel(ModelTemplates.STAIRS_OUTER, stairs));
+		this.blockStateOutput.accept(BlockModelGenerators.createStairs(stairs, inner, BlockModelGenerators.plainVariant(straight), outer));
+		BlockModelGenerators.registerSimpleItemModel(stairs, straight);
+		return this;
+	}*/
+
 
     @Override
     public void generateBlockStateModels(@NonNull BlockModelGenerators blockModelGenerators) {
 		blockModelGenerators.createTrivialCube(JadisMendedBlocks.CHARCOAL_BLOCK);
-		blockModelGenerators.createTrivialCube(JadisMendedBlocks.CUT_IRON);
-		blockModelGenerators.createTrivialCube(JadisMendedBlocks.CUT_IRON_STAIRS);
-		blockModelGenerators.createTrivialCube(JadisMendedBlocks.CUT_IRON_SLAB);
+		//blockModelGenerators.createTrivialCube(JadisMendedBlocks.CUT_IRON);
+		//blockModelGenerators.createTrivialCube(JadisMendedBlocks.CUT_IRON_STAIRS);
+		//blockModelGenerators.createTrivialCube(JadisMendedBlocks.CUT_IRON_SLAB);
+
+		/*blockModelGenerators.createStairs(JadisMendedBlocks.CUT_IRON_STAIRS, );
+
+		blockModelGenerators.createSlab(JadisMendedBlocks.CUT_IRON_SLAB,
+			new MultiVariant(WeightedList.<Variant>builder().build()),
+			new MultiVariant(WeightedList.<Variant>builder().build()),
+			new MultiVariant(WeightedList.<Variant>builder().build())
+		);*/
+
+		blockModelGenerators.family(JadisMendedBlocks.CUT_IRON)
+			.stairs(JadisMendedBlocks.CUT_IRON_STAIRS)
+			.slab(JadisMendedBlocks.CUT_IRON_SLAB);
+
+
+
 		blockModelGenerators.createTrivialCube(JadisMendedBlocks.CHISELED_IRON);
 		blockModelGenerators.createTrivialCube(JadisMendedBlocks.TIN_ORE);
 		blockModelGenerators.createTrivialCube(JadisMendedBlocks.DEEPSLATE_TIN_ORE);

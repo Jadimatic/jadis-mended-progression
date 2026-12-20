@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "jadis_mended_progression:block/cut_iron",
+    "side": "jadis_mended_progression:block/cut_iron",
+    "top": "jadis_mended_progression:block/cut_iron"
+  }
+}

@@ -22,8 +22,8 @@ public class JadisMendedPlacedFeatures {
 		var configuredFeatures = context.lookup(Registries.FEATURE);
 		register(context, OVERWORLD_TIN_ORE_PLACED_KEY, configuredFeatures.getOrThrow(JadisMendedFeatures.OVERWORLD_TIN_ORE_KEY),
 			OrePlacements.commonOrePlacement(12,//The number of ore deposits per chunk, placed randomly within the valid space.
-				HeightRangePlacement.triangle(VerticalAnchor.absolute(0),//Lowest Y level.
-					VerticalAnchor.absolute(50))));//Highest Y level.
+				HeightRangePlacement.triangle(VerticalAnchor.absolute(32),//Lowest Y level.
+					VerticalAnchor.absolute(92))));//Highest Y level.
 						//The value right in the middle of them is where the most of this ore can be found.
 
 

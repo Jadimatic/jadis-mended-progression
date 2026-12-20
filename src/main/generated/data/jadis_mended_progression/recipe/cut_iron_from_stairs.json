@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "jadis_mended_progression:cut_iron_stairs",
+    "jadis_mended_progression:cut_iron_stairs",
+    "jadis_mended_progression:cut_iron_stairs",
+    "jadis_mended_progression:cut_iron_stairs"
+  ],
+  "result": {
+    "count": 3,
+    "id": "jadis_mended_progression:cut_iron"
+  }
+}

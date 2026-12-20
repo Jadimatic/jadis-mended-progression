@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/stairs",
   "textures": {
-    "all": "jadis_mended_progression:block/cut_iron_stairs"
+    "bottom": "jadis_mended_progression:block/cut_iron",
+    "side": "jadis_mended_progression:block/cut_iron",
+    "top": "jadis_mended_progression:block/cut_iron"
   }
 }

@@ -126,23 +126,13 @@ public class JadisMendedBlockLootTableProvider extends ModBlockLootSubProvider {
 				)
 		);
 
-		add(//Since the tool requirements are handled elsewhere for this one, it merely specifies what loot should be dropped.
-			JadisMendedBlocks.CUT_IRON,
-			LootTable.lootTable()
-				.withPool(
-					new LootPool.Builder()
-						.add(LootItem.lootTableItem(JadisMendedBlocks.CUT_IRON))
-				)
-		);
 
-		add(//Since the tool requirements are handled elsewhere for this one, it merely specifies what loot should be dropped.
-			JadisMendedBlocks.CHISELED_IRON,
-			LootTable.lootTable()
-				.withPool(
-					new LootPool.Builder()
-						.add(LootItem.lootTableItem(JadisMendedBlocks.CHISELED_IRON))
-				)
-		);
+		//region Iron Blocks
+		dropSelf(JadisMendedBlocks.CUT_IRON);//Since the tool requirements are handled elsewhere for this one, it merely specifies what loot should be dropped.
+		dropSelf(JadisMendedBlocks.CUT_IRON_STAIRS);
+		dropSelf(JadisMendedBlocks.CHISELED_IRON);
+		add(JadisMendedBlocks.CUT_IRON_SLAB, this::createSlabItemTable);
+		//endregion
 
 
         //The following is just testing stuff, do not include these in the final mod!

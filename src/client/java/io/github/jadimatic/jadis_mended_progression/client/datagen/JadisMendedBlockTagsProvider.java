@@ -25,7 +25,9 @@ public class JadisMendedBlockTagsProvider extends FabricTagsProvider.BlockTagsPr
 			.add(JadisMendedBlockItemIds.CHISELED_IRON.block())
 			.add(JadisMendedBlockItemIds.CHARCOAL_BLOCK.block())
 			.add(JadisMendedBlockItemIds.TIN_ORE.block())
-			.add(JadisMendedBlockItemIds.CUT_IRON.block());
+			.add(JadisMendedBlockItemIds.CUT_IRON.block())
+			.add(JadisMendedBlockItemIds.CUT_IRON_STAIRS.block())
+			.add(JadisMendedBlockItemIds.CUT_IRON_SLAB.block());
 
 		builder(BlockTags.INFINIBURN_OVERWORLD)//Makes blocks burn forever.
 			.add(BlockItemIds.SULFUR.block())
@@ -40,7 +42,11 @@ public class JadisMendedBlockTagsProvider extends FabricTagsProvider.BlockTagsPr
 		builder(JadisMendedTags.Blocks.NEEDS_BRONZE_TOOL)
 			.add(BlockItemIds.IRON_ORE.block())
 			.add(BlockItemIds.RAW_IRON_BLOCK.block())
-			.add(BlockItemIds.IRON_BLOCK.block());
+			.add(BlockItemIds.IRON_BLOCK.block())
+			.add(JadisMendedBlockItemIds.CUT_IRON.block())
+			.add(JadisMendedBlockItemIds.CUT_IRON_STAIRS.block())
+			.add(JadisMendedBlockItemIds.CUT_IRON_SLAB.block())
+			.add(JadisMendedBlockItemIds.CHISELED_IRON.block());
 
 
 		//builder(BlockTags.INCORRECT_FOR_COPPER_TOOL);
@@ -50,9 +56,8 @@ public class JadisMendedBlockTagsProvider extends FabricTagsProvider.BlockTagsPr
 		builder(BlockTags.INCORRECT_FOR_STONE_TOOL).addTag(JadisMendedTags.Blocks.NEEDS_BRONZE_TOOL);//Should make stone tools invalid for blocks in the NEEDS_BRONZE_TOOL tag.
 
 
-		builder(BlockTags.NEEDS_STONE_TOOL)
-			.add(JadisMendedBlockItemIds.CHISELED_IRON.block())
-			.add(JadisMendedBlockItemIds.CUT_IRON.block());
+		//builder(BlockTags.NEEDS_STONE_TOOL)
+
 
 		builder(JadisMendedTags.Blocks.VALID_FOR_CREEPER_SPAWN)
 			.add(BlockItemIds.MOSS_BLOCK.block())
@@ -81,6 +86,9 @@ public class JadisMendedBlockTagsProvider extends FabricTagsProvider.BlockTagsPr
         builder(BlockTags.GROWS_CROPS)
 			.add(BlockItemIds.FARMLAND.block())
 			.add(BlockItemIds.GRASS_BLOCK.block());
+
+		builder(BlockTags.STAIRS).add(JadisMendedBlockItemIds.CUT_IRON_STAIRS);
+		builder(BlockTags.SLABS).add(JadisMendedBlockItemIds.CUT_IRON_SLAB);
 
 		builder(BlockItemTags.LEAVES.block());//Adds a reference to #minecraft:leaves(without this it fails to add this tag to #minecraft:climbable).
 		builder(JadisMendedTags.Blocks.CLIMBABLE_LEAVES).addTag(BlockTags.LEAVES);

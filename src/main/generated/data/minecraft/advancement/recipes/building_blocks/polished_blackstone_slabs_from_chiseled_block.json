@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_chiseled_sandstone": {
+    "has_chiseled_polished_blackstone": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:chiseled_sandstone"
+            "items": "minecraft:chiseled_polished_blackstone"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "minecraft:sandstone_slab_from_chiseled_block"
+        "recipes": "minecraft:polished_blackstone_slabs_from_chiseled_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_chiseled_sandstone"
+      "has_chiseled_polished_blackstone"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:sandstone_slab_from_chiseled_block"
+      "minecraft:polished_blackstone_slabs_from_chiseled_block"
     ]
   }
 }

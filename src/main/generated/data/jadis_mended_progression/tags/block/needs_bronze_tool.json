@@ -2,6 +2,10 @@
   "values": [
     "minecraft:iron_ore",
     "minecraft:raw_iron_block",
-    "minecraft:iron_block"
+    "minecraft:iron_block",
+    "jadis_mended_progression:cut_iron",
+    "jadis_mended_progression:cut_iron_stairs",
+    "jadis_mended_progression:cut_iron_slab",
+    "jadis_mended_progression:chiseled_iron"
   ]
 }
