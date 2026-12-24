@@ -138,6 +138,14 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 					.unlockedBy(Items.FLINT.toString(), has(Items.FLINT))
 					.save(output);
 
+				shaped(RecipeCategory.TOOLS, Items.SHEARS)
+					.pattern("I ")
+					.pattern("SI")
+					.define('S', Items.STICK)
+					.define('I', Items.IRON_INGOT)
+					.unlockedBy(Items.IRON_INGOT.toString(), has(Items.IRON_INGOT))
+					.save(output);
+
 
 				shaped(RecipeCategory.DECORATIONS, Items.BARREL)
 					.pattern("T")

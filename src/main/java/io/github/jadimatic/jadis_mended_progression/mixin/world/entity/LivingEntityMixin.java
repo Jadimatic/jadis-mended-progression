@@ -7,6 +7,7 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import io.github.jadimatic.jadis_mended_progression.JadisMendedProgression;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -129,13 +130,9 @@ public abstract class LivingEntityMixin extends Entity{
 		double freeFallLookAngleThreshold = 0.9F;
 		boolean freeFalling = (lookAngle.y > 0.9F) || (lookAngle.y < -0.9F);//If the player is looking up or down enough, they must be trying to enter a freefalling state.
 		double currentSpeed = input.length();//Vector magnitude.
-		double maxSpeed = 1.25F;//The maximum speed the player should be able to fly.
-		//double speedDampener = freeFalling ? 0 : Math.max((currentSpeed - maxSpeed) / 3, 0);//How much to reduce the player's speed.
 
 
-		double speedDampener = Math.max((currentSpeed - maxSpeed) / 3, 0) * Math.min(1, (1 - Math.abs(lookAngle.y)) / (1 - freeFallLookAngleThreshold));//How much to reduce the player's speed.
-
-
+		double speedDampener = Math.max((currentSpeed - JadisMendedProgression.elytraMaxSpeed) / 3, 0) * Math.min(1, (1 - Math.abs(lookAngle.y)) / (1 - freeFallLookAngleThreshold));//How much to reduce the player's speed.
 
 		original.call(entity, input.normalize().scale(currentSpeed - speedDampener));//Applies all the math and sets the player's flying speed.
 	}

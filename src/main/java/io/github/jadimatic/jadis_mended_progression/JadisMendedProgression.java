@@ -21,8 +21,10 @@ import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.predicates.entity.EntityEquipmentPredicate;
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -79,6 +81,8 @@ import static net.minecraft.world.level.storage.loot.predicates.LootItemRandomCh
 public class JadisMendedProgression implements ModInitializer {
 	public static final String MOD_ID = "jadis_mended_progression";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+	public static double elytraMaxSpeed = 1.25F;//The maximum speed the player should be able to fly.
 
 	public static boolean shouldBreak(ItemStack stack){
 		return stack.is(JadisMendedTags.Items.BREAKABLE_ITEMS);
@@ -177,11 +181,26 @@ public class JadisMendedProgression implements ModInitializer {
 					))
 			);
 
-			/*context.modify(Items.SHEARS, builder -> builder
+			context.modify(Items.SHEARS, builder -> builder
 				.set(DataComponents.MAX_DAMAGE, 424)//This is the tool's durability.
-				.set(DataComponents.REPAIRABLE,
-					new Repairable())
-			);*/
+				.set(DataComponents.REPAIRABLE, new Repairable(BuiltInRegistries.ITEM.getOrThrow(ItemTags.IRON_TOOL_MATERIALS)))//The vanilla tag used here is what determines the repair material, Mojang just named it weirdly.
+				.set(JadisMendedDataComponents.REPAIR_AMOUNT, 1f)
+			);
+
+			context.modify(Items.FISHING_ROD, builder -> builder
+				.set(DataComponents.REPAIRABLE, new Repairable(BuiltInRegistries.ITEM.getOrThrow(JadisMendedTags.Items.REPAIRS_THREADED_GEAR)))
+				.set(JadisMendedDataComponents.REPAIR_AMOUNT, 0.50f)
+			);
+
+			context.modify(Items.BOW, builder -> builder
+				.set(DataComponents.REPAIRABLE, new Repairable(BuiltInRegistries.ITEM.getOrThrow(JadisMendedTags.Items.REPAIRS_THREADED_GEAR)))
+				.set(JadisMendedDataComponents.REPAIR_AMOUNT, 0.50f)
+			);
+
+			context.modify(Items.CROSSBOW, builder -> builder
+				.set(DataComponents.REPAIRABLE, new Repairable(BuiltInRegistries.ITEM.getOrThrow(JadisMendedTags.Items.REPAIRS_THREADED_GEAR)))
+				.set(JadisMendedDataComponents.REPAIR_AMOUNT, 0.50f)
+			);
 
 
 			FlammableBlockRegistry.getDefaultInstance().add(JadisMendedBlocks.CHARCOAL_BLOCK, 5, 5);

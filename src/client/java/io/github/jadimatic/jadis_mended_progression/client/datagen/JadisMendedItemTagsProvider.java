@@ -30,11 +30,12 @@ public class JadisMendedItemTagsProvider extends FabricTagsProvider.ItemTagsProv
 		builder(BlockItemTags.LEAVES.item());
 		//endregion
 
-		builder(JadisMendedTags.Items.LANTERNS)
-			.addTag(BlockItemTags.LANTERNS.item());//Adds #minecraft:lanterns to the #jadis_mended_progression:lanterns tag.
+		builder(JadisMendedTags.Items.LANTERNS).addTag(BlockItemTags.LANTERNS.item());//Adds #minecraft:lanterns to the #jadis_mended_progression:lanterns tag.
 
+		builder(JadisMendedTags.Items.THREADS).add(JadisMendedItems.getResourceKey(Items.STRING));
 		builder(JadisMendedTags.Items.BRONZE_INGOTS).add(JadisMendedItems.getResourceKey(JadisMendedItems.BRONZE_INGOT));
 		builder(JadisMendedTags.Items.REPAIRS_BRONZE_GEAR).addTag(JadisMendedTags.Items.BRONZE_INGOTS);
+		builder(JadisMendedTags.Items.REPAIRS_THREADED_GEAR).addTag(JadisMendedTags.Items.THREADS);
 
 		builder(ItemTags.PICKAXES)
 			.add(JadisMendedItems.getResourceKey(JadisMendedItems.BRONZE_PICKAXE));

@@ -4,16 +4,15 @@
 
 ## Featuring...
 
-* [Crafting Mats(To Do)](https://modrinth.com/mod/crafting-mats)
-* [Anvil Crushing Recipes(To Do)](https://modrinth.com/mod/anvil-crushing-recipes)
+* [Anvil Crushing Recipes(Pending Feature...)](https://modrinth.com/mod/anvil-crushing-recipes)
+* [Fishing Rod Fix(Pending Feature...)](https://modrinth.com/mod/fishing-rod-fix)
 
 ## Best used with...
 
-* LambDynamicLights
+* LambDynamicLights, Accurate Block Placement, Not Enough Animations and Stormie's Spiders.
+* No Chat Reports & No Chat Restrictions.
 * ...
-* ...
-* ...
-* Sodium, Lithium, Fast Noise, FerriteCore and BadOptimizations.
+* Sodium, Lithium, Fast Noise, Entity Culling, FerriteCore and BadOptimizations.
 
 
 
