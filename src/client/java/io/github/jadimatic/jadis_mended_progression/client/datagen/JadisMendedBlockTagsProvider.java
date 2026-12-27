@@ -49,19 +49,15 @@ public class JadisMendedBlockTagsProvider extends FabricTagsProvider.BlockTagsPr
 			.add(JadisMendedBlockItemIds.CHISELED_IRON.block());
 
 
-		//builder(BlockTags.INCORRECT_FOR_COPPER_TOOL);
-
-
-		builder(BlockTags.INCORRECT_FOR_WOODEN_TOOL).addTag(JadisMendedTags.Blocks.NEEDS_BRONZE_TOOL);//Should make wooden tools invalid for blocks in the NEEDS_BRONZE_TOOL tag.
+		//builder(BlockTags.INCORRECT_FOR_WOODEN_TOOL).addTag(JadisMendedTags.Blocks.NEEDS_BRONZE_TOOL);//Should make wooden tools invalid for blocks in the NEEDS_BRONZE_TOOL tag.
 		builder(BlockTags.INCORRECT_FOR_STONE_TOOL).addTag(JadisMendedTags.Blocks.NEEDS_BRONZE_TOOL);//Should make stone tools invalid for blocks in the NEEDS_BRONZE_TOOL tag.
+		builder(BlockTags.INCORRECT_FOR_COPPER_TOOL).addTag(JadisMendedTags.Blocks.NEEDS_BRONZE_TOOL);//Should make copper tools invalid for blocks in the NEEDS_BRONZE_TOOL tag.
 
 
 		//builder(BlockTags.NEEDS_STONE_TOOL)
 
 
 		builder(JadisMendedTags.Blocks.VALID_FOR_CREEPER_SPAWN)
-			.add(BlockItemIds.MOSS_BLOCK.block())
-			.add(BlockItemIds.MOSS_CARPET.block())
 			.add(BlockItemIds.TUFF.block())
 			.add(BlockItemIds.STONE.block())
 			.add(BlockItemIds.GRAVEL.block())

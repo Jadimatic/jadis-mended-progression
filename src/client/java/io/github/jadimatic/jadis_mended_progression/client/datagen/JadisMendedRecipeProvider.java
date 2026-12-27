@@ -39,9 +39,15 @@ public class JadisMendedRecipeProvider extends FabricRecipeProvider {
 
 				List<ItemLike> TIN_SMELTABLES = List.of(JadisMendedItems.RAW_TIN, JadisMendedBlocks.TIN_ORE);
 				oreSmelting(TIN_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.BLOCKS, JadisMendedItems.TIN_INGOT, 0f, 200, "tin");
+				oreBlasting(TIN_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.BLOCKS, JadisMendedItems.TIN_INGOT, 0f, 200, "tin");
+
+				List<ItemLike> BRONZE_SMELTABLES = List.of(JadisMendedItems.BRONZE_CHARGE);
+				oreSmelting(BRONZE_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.BLOCKS, JadisMendedItems.BRONZE_INGOT, 0f, 200, "bronze");
+				oreBlasting(BRONZE_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.BLOCKS, JadisMendedItems.BRONZE_INGOT, 0f, 200, "bronze");
 
 
 
+				/*
                 shapeless(RecipeCategory.MISC, Items.FLINT) // You can also specify an int to produce more than one
                         .requires(Items.FLINT) // You can also specify an int to require more than one, or a tag to accept multiple things
                         // Create an advancement that gives you the recipe
@@ -54,11 +60,21 @@ public class JadisMendedRecipeProvider extends FabricRecipeProvider {
                         .define('C', Items.COBBLESTONE)
                         .unlockedBy(getHasName(Items.FLINT), has(Items.FLINT))
                         .save(output, "flint_from_cobblestone");//This is to test alternate recipes for the same item in the recipe book.
+				*/
+
 
 				shapeless(RecipeCategory.MISC, Items.STICK, 7)
 					.requires(Items.LADDER)
 					.unlockedBy(getHasName(Items.LADDER), has(Items.LADDER))
 					.save(output, "sticks_from_ladder");
+
+				shapeless(RecipeCategory.MISC, JadisMendedItems.BRONZE_CHARGE)//Change this to bronze charge.
+					.requires(JadisMendedItems.TIN_INGOT)
+					.requires(Items.COPPER_INGOT, 3)
+					.unlockedBy(getHasName(JadisMendedItems.TIN_INGOT), has(JadisMendedItems.TIN_INGOT))
+					.unlockedBy(getHasName(JadisMendedItems.BRONZE_CHARGE), has(JadisMendedItems.BRONZE_CHARGE))
+					.unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
+					.save(output);
 
 				shapeless(RecipeCategory.MISC, Items.DYE.green(), 2)
 					.requires(Items.DYE.blue())

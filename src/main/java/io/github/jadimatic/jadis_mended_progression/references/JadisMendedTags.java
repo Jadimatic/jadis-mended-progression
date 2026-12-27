@@ -29,6 +29,7 @@ public class JadisMendedTags {
 		public static final TagKey<Item> BRONZE_INGOTS = createTag("ingots/bronze");//Exists for mod compatibility uses.
 		public static final TagKey<Item> THREADS = createTag("threads");//Exists for mod compatibility uses.
 		public static final TagKey<Item> STEEL_INGOTS = createTag("ingots/steel");//Exists for mod compatibility uses.
+		public static final TagKey<Item> CARBON_SOURCES = createTag("carbon_sources");
 		public static final TagKey<Item> REPAIRS_BRONZE_GEAR = createTag("repairs_bronze_gear");
 		public static final TagKey<Item> REPAIRS_THREADED_GEAR = createTag("repairs_threaded_gear");
 		public static final TagKey<Item> REPAIRS_IRON_ANVIL = createTag("repairs_iron_anvil");

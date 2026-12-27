@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": "jadis_mended_progression:bronze_ingot",
+    "F": "minecraft:furnace",
+    "S": "minecraft:smooth_stone"
+  },
+  "pattern": [
+    "BBB",
+    "BFB",
+    "SSS"
+  ],
+  "result": {
+    "id": "minecraft:blast_furnace"
+  }
+}

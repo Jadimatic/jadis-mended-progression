@@ -1,5 +1,6 @@
 package io.github.jadimatic.jadis_mended_progression.client.datagen;
 
+import io.github.jadimatic.jadis_mended_progression.item.JadisMendedItems;
 import io.github.jadimatic.jadis_mended_progression.references.JadisMendedTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -14,7 +15,9 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.HoneycombItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WeatheringCopper;
@@ -36,7 +39,8 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 			public void buildRecipes() {
 				HolderLookup.RegistryLookup<Item> itemLookup = registries.lookupOrThrow(Registries.ITEM);
 
-
+				List<ItemLike> IRON_BLASTABLES = List.of(Blocks.IRON_ORE, Blocks.DEEPSLATE_IRON_ORE, Items.RAW_IRON);
+				oreBlasting(IRON_BLASTABLES, RecipeCategory.MISC, CookingBookCategory.BLOCKS, Items.IRON_INGOT, 0f, 400, "iron");
 
 				shapeless(RecipeCategory.FOOD, Items.COOKIE, 4)
 					.requires(Items.COCOA_BEANS)
@@ -169,6 +173,16 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 					.pattern("C")
 					.pattern("C")
 					.define('C', Items.AMETHYST_CLUSTER)
+					.unlockedBy(getHasName(Items.AMETHYST_CLUSTER), has(Items.AMETHYST_CLUSTER))
+					.save(output);
+
+				shaped(RecipeCategory.BUILDING_BLOCKS, Items.BLAST_FURNACE)
+					.pattern("BBB")
+					.pattern("BFB")
+					.pattern("SSS")
+					.define('B', JadisMendedItems.BRONZE_INGOT)
+					.define('S', Items.SMOOTH_STONE)
+					.define('F', Items.FURNACE)
 					.unlockedBy(getHasName(Items.AMETHYST_CLUSTER), has(Items.AMETHYST_CLUSTER))
 					.save(output);
 

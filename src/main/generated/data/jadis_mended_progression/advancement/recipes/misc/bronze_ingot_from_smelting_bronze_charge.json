@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_flint": {
+    "has_bronze_charge": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:flint"
+            "items": "jadis_mended_progression:bronze_charge"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "jadis_mended_progression:flint_from_cobblestone"
+        "recipes": "jadis_mended_progression:bronze_ingot_from_smelting_bronze_charge"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_flint"
+      "has_bronze_charge"
     ]
   ],
   "rewards": {
     "recipes": [
-      "jadis_mended_progression:flint_from_cobblestone"
+      "jadis_mended_progression:bronze_ingot_from_smelting_bronze_charge"
     ]
   }
 }

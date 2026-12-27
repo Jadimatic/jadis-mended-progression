@@ -20,7 +20,7 @@ public class ModPackMetadataGenerator extends PackMetadataGenerator {
 
 
 
-		final var packMetadata = new PackMetadataGenerator(output);
+		//final var packMetadata = new PackMetadataGenerator(output);
 
 		this.add(
 			PackMetadataSection.SERVER_TYPE,
@@ -32,14 +32,31 @@ public class ModPackMetadataGenerator extends PackMetadataGenerator {
 
 
 
-		packMetadata.add(ResourceFilterSection.TYPE, new ResourceFilterSection(
-			List.of(IdentifierPatternAccessor.jadis_mended_progression_datagen$construct(
+		this.add(ResourceFilterSection.TYPE, new ResourceFilterSection(
+			List.of(
+				IdentifierPatternAccessor.jadis_mended_progression_datagen$construct(
 					Optional.of(Pattern.compile("minecraft")),
-					Optional.of(Pattern.compile("recipe/wooden_axe.json"))
+					Optional.of(Pattern.compile("recipe/iron_ingot_from_smelting_deepslate_iron_ore.json"))
 				),
-					IdentifierPatternAccessor.jadis_mended_progression_datagen$construct(
+				IdentifierPatternAccessor.jadis_mended_progression_datagen$construct(
 					Optional.of(Pattern.compile("minecraft")),
-					Optional.of(Pattern.compile("advancement/recipes/tools/wooden_axe.json"))
+					Optional.of(Pattern.compile("advancement/recipes/misc/iron_ingot_from_smelting_deepslate_iron_ore.json"))
+				),
+				IdentifierPatternAccessor.jadis_mended_progression_datagen$construct(
+					Optional.of(Pattern.compile("minecraft")),
+					Optional.of(Pattern.compile("recipe/iron_ingot_from_smelting_iron_ore.json"))
+				),
+				IdentifierPatternAccessor.jadis_mended_progression_datagen$construct(
+					Optional.of(Pattern.compile("minecraft")),
+					Optional.of(Pattern.compile("advancement/recipes/misc/iron_ingot_from_smelting_iron_ore.json"))
+				),
+				IdentifierPatternAccessor.jadis_mended_progression_datagen$construct(
+					Optional.of(Pattern.compile("minecraft")),
+					Optional.of(Pattern.compile("recipe/iron_ingot_from_smelting_raw_iron.json"))
+				),
+				IdentifierPatternAccessor.jadis_mended_progression_datagen$construct(
+					Optional.of(Pattern.compile("minecraft")),
+					Optional.of(Pattern.compile("advancement/recipes/misc/iron_ingot_from_smelting_raw_iron.json"))
 				)
 			)
 		));

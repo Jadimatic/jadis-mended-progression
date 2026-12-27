@@ -108,20 +108,12 @@ public class JadisMendedModelProvider extends FabricModelProvider {
 	}
 
 	public void generateBreakableFishingRod(ItemModelGenerators itemModelGenerators, Item item) {
-
-
-
-
-
-
 		ItemModel.Unbaked cast = ItemModelUtils.plainModel(itemModelGenerators.createFlatItemModel(item, "_cast", ModelTemplates.FLAT_HANDHELD_ROD_ITEM));
 		ItemModel.Unbaked normal = ItemModelUtils.conditional(
 			new ComponentMatches(new DataComponentPredicate.Single<>(DataComponentPredicates.DAMAGE, DamagePredicate.durability(MinMaxBounds.Ints.exactly(0)))),
 			cast,//This may be good
 			ItemModelUtils.plainModel(itemModelGenerators.createFlatItemModel(item, ModelTemplates.FLAT_HANDHELD_ROD_ITEM))
 		);
-
-
 		itemModelGenerators.generateBooleanDispatch(item, new FishingRodCast(), cast, normal);
 	}
 
@@ -139,6 +131,7 @@ public class JadisMendedModelProvider extends FabricModelProvider {
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
         itemModelGenerators.generateFlatItem(JadisMendedItems.EXAMPLE_ITEM, ModelTemplates.FLAT_ITEM);
 		itemModelGenerators.generateFlatItem(JadisMendedItems.RAW_TIN, ModelTemplates.FLAT_ITEM);
+		itemModelGenerators.generateFlatItem(JadisMendedItems.BRONZE_CHARGE, ModelTemplates.FLAT_ITEM);
 		itemModelGenerators.generateFlatItem(JadisMendedItems.TIN_INGOT, ModelTemplates.FLAT_ITEM);
 		itemModelGenerators.generateFlatItem(JadisMendedItems.BRONZE_INGOT, ModelTemplates.FLAT_ITEM);
 

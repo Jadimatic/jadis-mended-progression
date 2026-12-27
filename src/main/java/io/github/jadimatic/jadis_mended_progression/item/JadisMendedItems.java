@@ -6,11 +6,13 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.references.ItemIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ToolMaterial;
 
 import java.util.function.Function;
 
@@ -20,21 +22,21 @@ public class JadisMendedItems {
     public static final Item EXAMPLE_ITEM = registerItem("example_item", Item::new);
 	public static final Item RAW_TIN = registerItem("raw_tin", Item::new);
 	public static final Item TIN_INGOT = registerItem("tin_ingot", Item::new);
+	public static final Item BRONZE_CHARGE = registerItem("bronze_charge", Item::new);
 	public static final Item BRONZE_INGOT = registerItem("bronze_ingot", Item::new);
 	public static final Item BRONZE_PICKAXE = registerItem("bronze_pickaxe",
-		properties -> new Item(properties.pickaxe(JadisMendedToolMaterials.BRONZE_TOOL_MATERIAL, 3.0F, -2.4F)));
+		properties -> new Item(properties.pickaxe(JadisMendedToolMaterials.BRONZE_TOOL_MATERIAL, 1.0F, -2.8F)));
 	public static final Item BRONZE_SHOVEL = registerItem("bronze_shovel",
-		properties -> new Item(properties.shovel(JadisMendedToolMaterials.BRONZE_TOOL_MATERIAL, 3.0F, -2.4F)));
+		properties -> new Item(properties.shovel(JadisMendedToolMaterials.BRONZE_TOOL_MATERIAL, 1.5F, -3.0F)));
 	public static final Item BRONZE_HOE = registerItem("bronze_hoe",
-		properties -> new Item(properties.hoe(JadisMendedToolMaterials.BRONZE_TOOL_MATERIAL, 3.0F, -2.4F)));
+		properties -> new Item(properties.hoe(JadisMendedToolMaterials.BRONZE_TOOL_MATERIAL, 0.0F, -2.0F)));
 	public static final Item BRONZE_AXE = registerItem("bronze_axe",
-		properties -> new Item(properties.axe(JadisMendedToolMaterials.BRONZE_TOOL_MATERIAL, 3.0F, -2.4F)));
+		properties -> new Item(properties.axe(JadisMendedToolMaterials.BRONZE_TOOL_MATERIAL, 6.0F, -3.2F)));
 	public static final Item BRONZE_SWORD = registerItem("bronze_sword",
 		properties -> new Item(properties.sword(JadisMendedToolMaterials.BRONZE_TOOL_MATERIAL, 3.0F, -2.4F)));
-	public static final Item BRONZE_SPEAR = registerItem("bronze_spear",
-		properties -> new Item(properties.spear(JadisMendedToolMaterials.BRONZE_TOOL_MATERIAL, 0.95F, 0.95F,
-			0.6F, 2.5F, 11.0F, 6.75F, 5.1F, 11.25F, 4.6F)));
-
+	public static final Item BRONZE_SPEAR = registerItem("bronze_spear",//Fix the values here later, this is complicated.
+		properties -> new Item(properties.spear(JadisMendedToolMaterials.BRONZE_TOOL_MATERIAL, 0.9F, 0.88F,
+			0.5F, 3.5F, 11.5F, 7.5F, 5.1F, 11.8F, 4.6F)));
 
 	public static ResourceKey<Item> getResourceKey(Item item){return BuiltInRegistries.ITEM.getResourceKey(item).get();}
 
@@ -54,6 +56,7 @@ public class JadisMendedItems {
 			output.insertAfter(Items.RAW_COPPER, RAW_TIN);
 			output.insertAfter(Items.COPPER_INGOT, TIN_INGOT);
 			output.insertAfter(TIN_INGOT, BRONZE_INGOT);
+			output.insertAfter(RAW_TIN, BRONZE_CHARGE);
         });
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(output -> {

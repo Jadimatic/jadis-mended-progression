@@ -1,4 +1,32 @@
 {
+  "filter": {
+    "block": [
+      {
+        "namespace": "minecraft",
+        "path": "recipe/iron_ingot_from_smelting_deepslate_iron_ore.json"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "advancement/recipes/misc/iron_ingot_from_smelting_deepslate_iron_ore.json"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "recipe/iron_ingot_from_smelting_iron_ore.json"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "advancement/recipes/misc/iron_ingot_from_smelting_iron_ore.json"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "recipe/iron_ingot_from_smelting_raw_iron.json"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "advancement/recipes/misc/iron_ingot_from_smelting_raw_iron.json"
+      }
+    ]
+  },
   "pack": {
     "description": {
       "translate": "jadis_mended_progression.pack.description"

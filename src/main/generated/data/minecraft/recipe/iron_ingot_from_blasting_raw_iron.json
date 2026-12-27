@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "cookingtime": 400,
+  "group": "iron",
+  "ingredient": "minecraft:raw_iron",
+  "result": {
+    "id": "minecraft:iron_ingot"
+  }
+}

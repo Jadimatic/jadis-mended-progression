@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "group": "bronze",
+  "ingredient": "jadis_mended_progression:bronze_charge",
+  "result": {
+    "id": "jadis_mended_progression:bronze_ingot"
+  }
+}

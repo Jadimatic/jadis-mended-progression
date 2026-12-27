@@ -10,6 +10,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 
+import io.github.jadimatic.jadis_mended_progression.item.JadisMendedItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.minecraft.advancements.predicates.ItemPredicate;
@@ -55,7 +56,9 @@ import net.minecraft.world.level.storage.loot.IntLimit;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer.Builder;
+import net.minecraft.world.level.storage.loot.entries.UniformContainerBase;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
 import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
@@ -75,6 +78,10 @@ public abstract class ModBlockLootSubProvider extends FabricBlockLootSubProvider
         super(packOutput, registriesFuture);
 
     }
+
+	public LootTable.Builder createTinOreDrops(final Block block) {
+		return this.createSilkTouchDispatchTable(block, this.applyExplosionDecay(block, ((UniformContainerBase.Builder<?>)LootItem.lootTableItem(JadisMendedItems.RAW_TIN).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 5)))).apply(ApplyBonusCount.addOreBonusCount(this.enchantments.getOrThrow(Enchantments.FORTUNE)))));
+	}
 
     public final LootItemCondition.Builder hasItem(final ItemLike item) {//Checks if the player is holding the specified item.
     return MatchTool.toolMatches(ItemPredicate.Builder.item().of(items, item));

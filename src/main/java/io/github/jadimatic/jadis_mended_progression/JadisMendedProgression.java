@@ -82,7 +82,7 @@ public class JadisMendedProgression implements ModInitializer {
 	public static final String MOD_ID = "jadis_mended_progression";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	public static double elytraMaxSpeed = 1.25F;//The maximum speed the player should be able to fly.
+	public static double elytraMaxSpeed = 1.35F;//The maximum speed the player should be able to fly.
 
 	public static boolean shouldBreak(ItemStack stack){
 		return stack.is(JadisMendedTags.Items.BREAKABLE_ITEMS);
@@ -113,7 +113,7 @@ public class JadisMendedProgression implements ModInitializer {
 			.setRolls(ContextIntProviders.exactly(1))
 			.add(
 				LootItem.lootTableItem(eyeItem)
-					.apply(SetItemCountFunction.setCount(ContextIntProviders.between(4, 8)))
+					.apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4)))
 					.apply(EnchantedCountIncreaseFunction.lootingMultiplier(holder.lookupOrThrow(Registries.ENCHANTMENT), ContextFloatProviders.between(0.0F, 1.0F)))
 			)
 			.when(LootItemKilledByPlayerCondition.killedByPlayer());
@@ -122,7 +122,7 @@ public class JadisMendedProgression implements ModInitializer {
 			.setRolls(ContextIntProviders.exactly(1))
 			.add(
 				LootItem.lootTableItem(silkItem)
-					.apply(SetItemCountFunction.setCount(ContextIntProviders.between(4, 10)))
+					.apply(SetItemCountFunction.setCount(ContextIntProviders.between(4, 6)))
 					.apply(EnchantedCountIncreaseFunction.lootingMultiplier(holder.lookupOrThrow(Registries.ENCHANTMENT), ContextFloatProviders.between(0.0F, 1.0F)))
 			);
 
@@ -150,7 +150,7 @@ public class JadisMendedProgression implements ModInitializer {
 
 
 		DefaultItemComponentEvents.MODIFY.register(context -> {
-			context.modify(Items.WOODEN_PICKAXE, builder -> builder //This is example code for how to make a tool unbreakable.
+			/*context.modify(Items.WOODEN_PICKAXE, builder -> builder //This is example code for how to make a tool unbreakable.
 				.set(DataComponents.MAX_DAMAGE, 0)//This is the tool's durability
 				.set(DataComponents.TOOL,
 					new Tool(
@@ -162,7 +162,7 @@ public class JadisMendedProgression implements ModInitializer {
 						1,//How much durability is lost per block mined.
 						true//Whether the tool can destroy blocks in creative, this is pretty much redundant, but still needs to exist.
 					))
-			);
+			);*/
 
 
 
@@ -174,6 +174,58 @@ public class JadisMendedProgression implements ModInitializer {
 						List.of(
 							Tool.Rule.deniesDrops(BuiltInRegistries.BLOCK.getOrThrow(ToolMaterial.WOOD.incorrectBlocksForDrops())),
 							Tool.Rule.minesAndDrops(BuiltInRegistries.BLOCK.getOrThrow(BlockTags.MINEABLE_WITH_SHOVEL), 2.0f)
+						),
+						1.0F,//NO TOUCHY THIS, IT ONLY EXISTS FOR THE METHOD TO FUNCTION!!!
+						1,//How much durability is lost per block mined.
+						true//Whether the tool can destroy blocks in creative, this is pretty much redundant, but still needs to exist.
+					))
+			);
+
+			context.modify(Items.COPPER_PICKAXE, builder -> builder
+				.set(DataComponents.TOOL,
+					new Tool(
+						List.of(
+							Tool.Rule.deniesDrops(BuiltInRegistries.BLOCK.getOrThrow(ToolMaterial.COPPER.incorrectBlocksForDrops())),
+							Tool.Rule.minesAndDrops(BuiltInRegistries.BLOCK.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), 5.0f)
+						),
+						1.0F,//NO TOUCHY THIS, IT ONLY EXISTS FOR THE METHOD TO FUNCTION!!!
+						1,//How much durability is lost per block mined.
+						true//Whether the tool can destroy blocks in creative, this is pretty much redundant, but still needs to exist.
+					))
+			);
+
+			context.modify(Items.GOLDEN_PICKAXE, builder -> builder
+				.set(DataComponents.TOOL,
+					new Tool(
+						List.of(
+							Tool.Rule.deniesDrops(BuiltInRegistries.BLOCK.getOrThrow(ToolMaterial.GOLD.incorrectBlocksForDrops())),
+							Tool.Rule.minesAndDrops(BuiltInRegistries.BLOCK.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), 9.0f)
+						),
+						1.0F,//NO TOUCHY THIS, IT ONLY EXISTS FOR THE METHOD TO FUNCTION!!!
+						1,//How much durability is lost per block mined.
+						true//Whether the tool can destroy blocks in creative, this is pretty much redundant, but still needs to exist.
+					))
+			);
+
+			context.modify(Items.IRON_PICKAXE, builder -> builder
+				.set(DataComponents.TOOL,
+					new Tool(
+						List.of(
+							Tool.Rule.deniesDrops(BuiltInRegistries.BLOCK.getOrThrow(ToolMaterial.IRON.incorrectBlocksForDrops())),
+							Tool.Rule.minesAndDrops(BuiltInRegistries.BLOCK.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), 8.0f)
+						),
+						1.0F,//NO TOUCHY THIS, IT ONLY EXISTS FOR THE METHOD TO FUNCTION!!!
+						1,//How much durability is lost per block mined.
+						true//Whether the tool can destroy blocks in creative, this is pretty much redundant, but still needs to exist.
+					))
+			);
+
+			context.modify(Items.NETHERITE_PICKAXE, builder -> builder
+				.set(DataComponents.TOOL,
+					new Tool(
+						List.of(
+							Tool.Rule.deniesDrops(BuiltInRegistries.BLOCK.getOrThrow(ToolMaterial.NETHERITE.incorrectBlocksForDrops())),
+							Tool.Rule.minesAndDrops(BuiltInRegistries.BLOCK.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), 11.0f)
 						),
 						1.0F,//NO TOUCHY THIS, IT ONLY EXISTS FOR THE METHOD TO FUNCTION!!!
 						1,//How much durability is lost per block mined.
@@ -308,7 +360,7 @@ public class JadisMendedProgression implements ModInitializer {
 
 		//region Creeper Spawn Biome Bias
 		Predicate<BiomeSelectionContext> creeperBiomeBiasPredicate = (
-			biomeSelectionContext) -> biomeSelectionContext.getBiomeKey().equals(Biomes.LUSH_CAVES);
+			biomeSelectionContext) -> biomeSelectionContext.getBiomeKey().equals(Biomes.LUKEWARM_OCEAN);//This is set to the ocean for testing, we need to go down into the caves below said biome and see how much creepers spawn.
 
 
 		Consumer<BiomeModificationContext> entityType = (biomeModificationContext) -> {
@@ -321,7 +373,7 @@ public class JadisMendedProgression implements ModInitializer {
 			}
 			if(creeperSpawnerData != null){//If the SpawnerData is not null...
 				biomeModificationContext.getMobSpawnSettings().removeSpawns((mobCategory, spawnerData) -> spawnerData.type().equals(EntityTypes.CREEPER));//Remove creeper spawns
-				biomeModificationContext.getMobSpawnSettings().addSpawn(EntityTypes.CREEPER, 200, creeperSpawnerData.count());//Add creeper spawns back with double the original weight, so they spawn much more frequently.
+				biomeModificationContext.getMobSpawnSettings().addSpawn(EntityTypes.CREEPER, 300, creeperSpawnerData.count());//Add creeper spawns back with double the original weight, so they spawn much more frequently.
 				// You can find the original weights in "BiomeDefaultFeatures.java".
 			}
 		};
@@ -396,15 +448,24 @@ public class JadisMendedProgression implements ModInitializer {
 
 		LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> {
 			int grassDropSize = 0;
+			int rawCopperDropSize = 0;
+			int bronzeChargeDropSize = 0;
+			float dropBronzeChargeChance = 0.125F;//Same odds as short and tall grass.
 			boolean replaceWheatSeeds = false;
+
+			//We need to figure out how to use RNG here, we forgor.
+			/*boolean modifyCopperDrops =  ContextFloatProviders.exactly(dropBronzeChargeChance);
+
+			if(holder.is(Blocks.COPPER_ORE.getLootTable().orElseThrow()) && drops.removeIf(stack -> stack.is(Items.RAW_COPPER))){
+				drops.add(new ItemStack(Items.RAW_COPPER, rawCopperDropSize));
+			}*/
+
 			// Replace the wheat seeds dropped by short grass with making it drop itself.
 			if (holder.is(Blocks.SHORT_GRASS.getLootTable().orElseThrow())) { replaceWheatSeeds = true; grassDropSize = 1; }
 			if (holder.is(Blocks.TALL_GRASS.getLootTable().orElseThrow())){ replaceWheatSeeds = true; grassDropSize = 2; }
 			if (replaceWheatSeeds && drops.removeIf(stack -> stack.is(Items.WHEAT_SEEDS))) {//If the drop ItemStack is wheat seeds and the block is either short or tall grass...
 				drops.add(new ItemStack(Items.SHORT_GRASS, grassDropSize));//Replace it with an ItemStack of short grass with the appropriate count.
 			}
-
-
 		});
 
 		//endregion
