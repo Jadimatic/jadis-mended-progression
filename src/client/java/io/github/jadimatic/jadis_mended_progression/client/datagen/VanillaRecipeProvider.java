@@ -97,11 +97,22 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 					.unlockedBy(ItemTags.PLANKS.toString(), has(ItemTags.PLANKS))
 					.save(output);
 
+				shaped(RecipeCategory.TOOLS, Items.WOODEN_SWORD)
+					.pattern(" P ")
+					.pattern(" P ")
+					.pattern("FS ")
+					.define('S', Items.STICK)
+					.define('F', JadisMendedTags.Items.PLANT_FIBERS)
+					.define('P', ItemTags.PLANKS)
+					.unlockedBy(ItemTags.PLANKS.toString(), has(ItemTags.PLANKS))
+					.save(output);
+
 				shaped(RecipeCategory.TOOLS, Items.STONE_PICKAXE)
-					.pattern("FFF")
+					.pattern("FPF")
 					.pattern(" S ")
 					.pattern(" S ")
 					.define('S', Items.STICK)
+					.define('P', JadisMendedTags.Items.PLANT_FIBERS)
 					.define('F', Items.FLINT)
 					.unlockedBy(Items.FLINT.toString(), has(Items.FLINT))
 					.save(output);
@@ -116,28 +127,31 @@ public class VanillaRecipeProvider extends FabricRecipeProvider {
 					.save(output);
 
 				shaped(RecipeCategory.TOOLS, Items.STONE_SHOVEL)
-					.pattern(" F ")
+					.pattern("PF ")
 					.pattern(" S ")
 					.pattern(" S ")
 					.define('S', Items.STICK)
+					.define('P', JadisMendedTags.Items.PLANT_FIBERS)
 					.define('F', Items.FLINT)
 					.unlockedBy(Items.FLINT.toString(), has(Items.FLINT))
 					.save(output);
 
 				shaped(RecipeCategory.TOOLS, Items.STONE_AXE)
-					.pattern("FF ")
+					.pattern("FP ")
 					.pattern("FS ")
 					.pattern(" S ")
 					.define('S', Items.STICK)
+					.define('P', JadisMendedTags.Items.PLANT_FIBERS)
 					.define('F', Items.FLINT)
 					.unlockedBy(Items.FLINT.toString(), has(Items.FLINT))
 					.save(output);
 
 				shaped(RecipeCategory.TOOLS, Items.STONE_HOE)
-					.pattern("FF ")
+					.pattern("FFP")
 					.pattern(" S ")
 					.pattern(" S ")
 					.define('S', Items.STICK)
+					.define('P', JadisMendedTags.Items.PLANT_FIBERS)
 					.define('F', Items.FLINT)
 					.unlockedBy(Items.FLINT.toString(), has(Items.FLINT))
 					.save(output);

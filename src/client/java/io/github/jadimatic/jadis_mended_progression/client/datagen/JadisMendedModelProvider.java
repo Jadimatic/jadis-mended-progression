@@ -135,15 +135,20 @@ public class JadisMendedModelProvider extends FabricModelProvider {
 		itemModelGenerators.generateFlatItem(JadisMendedItems.TIN_INGOT, ModelTemplates.FLAT_ITEM);
 		itemModelGenerators.generateFlatItem(JadisMendedItems.BRONZE_INGOT, ModelTemplates.FLAT_ITEM);
 
-
-
 		//region Modded Breakable Item Models
 		generateBreakableItem(itemModelGenerators, JadisMendedItems.BRONZE_PICKAXE, ModelTemplates.FLAT_HANDHELD_ITEM);
-		itemModelGenerators.generateFlatItem(JadisMendedItems.BRONZE_SHOVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
-		itemModelGenerators.generateFlatItem(JadisMendedItems.BRONZE_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
-		itemModelGenerators.generateFlatItem(JadisMendedItems.BRONZE_AXE, ModelTemplates.FLAT_HANDHELD_ITEM);
-		itemModelGenerators.generateFlatItem(JadisMendedItems.BRONZE_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, JadisMendedItems.BRONZE_SHOVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, JadisMendedItems.BRONZE_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, JadisMendedItems.BRONZE_AXE, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, JadisMendedItems.BRONZE_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
 		itemModelGenerators.generateSpear(JadisMendedItems.BRONZE_SPEAR);
+
+		generateBreakableItem(itemModelGenerators, JadisMendedItems.STEEL_PICKAXE, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, JadisMendedItems.STEEL_SHOVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, JadisMendedItems.STEEL_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, JadisMendedItems.STEEL_AXE, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, JadisMendedItems.STEEL_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableSpear(itemModelGenerators, JadisMendedItems.STEEL_SPEAR, ModelTemplates.FLAT_ITEM);
 		//endregion
 
 		//region Vanilla Breakable Item Models
@@ -153,6 +158,24 @@ public class JadisMendedModelProvider extends FabricModelProvider {
 		generateBreakableItem(itemModelGenerators, Items.WOODEN_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
 		generateBreakableItem(itemModelGenerators, Items.WOODEN_AXE, ModelTemplates.FLAT_HANDHELD_ITEM);
 		generateBreakableSpear(itemModelGenerators, Items.WOODEN_SPEAR, ModelTemplates.FLAT_ITEM);
+		generateBreakableItem(itemModelGenerators, Items.STONE_PICKAXE, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, Items.STONE_SHOVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, Items.STONE_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, Items.STONE_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, Items.STONE_AXE, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableSpear(itemModelGenerators, Items.STONE_SPEAR, ModelTemplates.FLAT_ITEM);
+		generateBreakableItem(itemModelGenerators, Items.COPPER_PICKAXE, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, Items.COPPER_SHOVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, Items.COPPER_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, Items.COPPER_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, Items.COPPER_AXE, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableSpear(itemModelGenerators, Items.COPPER_SPEAR, ModelTemplates.FLAT_ITEM);
+		generateBreakableItem(itemModelGenerators, Items.GOLDEN_PICKAXE, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, Items.GOLDEN_SHOVEL, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, Items.GOLDEN_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, Items.GOLDEN_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableItem(itemModelGenerators, Items.GOLDEN_AXE, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generateBreakableSpear(itemModelGenerators, Items.GOLDEN_SPEAR, ModelTemplates.FLAT_ITEM);
 		generateBreakableFishingRod(itemModelGenerators, Items.FISHING_ROD);
 		//endregion
 

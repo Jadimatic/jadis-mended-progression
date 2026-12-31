@@ -1,6 +1,18 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "jadis_mended_progression:item/bronze_shovel"
+    "type": "minecraft:condition",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "jadis_mended_progression:item/bronze_shovel"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "jadis_mended_progression:item/bronze_shovel_broken"
+    },
+    "predicate": "minecraft:damage",
+    "property": "minecraft:component",
+    "value": {
+      "durability": 0
+    }
   }
 }

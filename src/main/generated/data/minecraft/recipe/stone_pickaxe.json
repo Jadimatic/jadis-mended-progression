@@ -3,10 +3,11 @@
   "category": "equipment",
   "key": {
     "F": "minecraft:flint",
+    "P": "#jadis_mended_progression:plant_fibers",
     "S": "minecraft:stick"
   },
   "pattern": [
-    "FFF",
+    "FPF",
     " S ",
     " S "
   ],

@@ -254,6 +254,37 @@ public class JadisMendedProgression implements ModInitializer {
 				.set(JadisMendedDataComponents.REPAIR_AMOUNT, 0.50f)
 			);
 
+			context.modify(Items.STONE_PICKAXE, builder -> builder
+				.set(DataComponents.REPAIRABLE, new Repairable(BuiltInRegistries.ITEM.getOrThrow(JadisMendedTags.Items.REPAIRS_FLINT_GEAR)))
+				.set(JadisMendedDataComponents.REPAIR_AMOUNT, 0.50f)
+			);
+
+			context.modify(Items.STONE_SHOVEL, builder -> builder
+				.set(DataComponents.REPAIRABLE, new Repairable(BuiltInRegistries.ITEM.getOrThrow(JadisMendedTags.Items.REPAIRS_FLINT_GEAR)))
+				.set(JadisMendedDataComponents.REPAIR_AMOUNT, 1f)
+			);
+
+			context.modify(Items.STONE_HOE, builder -> builder
+				.set(DataComponents.REPAIRABLE, new Repairable(BuiltInRegistries.ITEM.getOrThrow(JadisMendedTags.Items.REPAIRS_FLINT_GEAR)))
+				.set(JadisMendedDataComponents.REPAIR_AMOUNT, 1f)
+			);
+
+			context.modify(Items.STONE_AXE, builder -> builder
+				.set(DataComponents.REPAIRABLE, new Repairable(BuiltInRegistries.ITEM.getOrThrow(JadisMendedTags.Items.REPAIRS_FLINT_GEAR)))
+				.set(JadisMendedDataComponents.REPAIR_AMOUNT, 0.50f)
+			);
+
+			context.modify(Items.STONE_SWORD, builder -> builder
+				.set(DataComponents.REPAIRABLE, new Repairable(BuiltInRegistries.ITEM.getOrThrow(JadisMendedTags.Items.REPAIRS_FLINT_GEAR)))
+				.set(JadisMendedDataComponents.REPAIR_AMOUNT, 1f)
+			);
+
+			context.modify(Items.STONE_SPEAR, builder -> builder
+				.set(DataComponents.REPAIRABLE, new Repairable(BuiltInRegistries.ITEM.getOrThrow(JadisMendedTags.Items.REPAIRS_FLINT_GEAR)))
+				.set(JadisMendedDataComponents.REPAIR_AMOUNT, 1f)
+			);
+
+
 
 			FlammableBlockRegistry.getDefaultInstance().add(JadisMendedBlocks.CHARCOAL_BLOCK, 5, 5);
 
@@ -358,12 +389,33 @@ public class JadisMendedProgression implements ModInitializer {
 		});
 
 
-		//region Creeper Spawn Biome Bias
-		Predicate<BiomeSelectionContext> creeperBiomeBiasPredicate = (
-			biomeSelectionContext) -> biomeSelectionContext.getBiomeKey().equals(Biomes.LUKEWARM_OCEAN);//This is set to the ocean for testing, we need to go down into the caves below said biome and see how much creepers spawn.
+		//region Creeper Spawn Weights
+		Predicate<BiomeSelectionContext> creeperColdOceanBiomePredicate = (
+			biomeSelectionContext) -> biomeSelectionContext.getBiomeKey().equals(Biomes.COLD_OCEAN);
+		Predicate<BiomeSelectionContext> creeperDeepColdOceanBiomePredicate = (
+			biomeSelectionContext) -> biomeSelectionContext.getBiomeKey().equals(Biomes.DEEP_COLD_OCEAN);
+		Predicate<BiomeSelectionContext> creeperDeepFrozenOceanBiomePredicate = (
+			biomeSelectionContext) -> biomeSelectionContext.getBiomeKey().equals(Biomes.DEEP_FROZEN_OCEAN);
+		Predicate<BiomeSelectionContext> creeperFrozenOceanBiomePredicate = (
+			biomeSelectionContext) -> biomeSelectionContext.getBiomeKey().equals(Biomes.FROZEN_OCEAN);
+		Predicate<BiomeSelectionContext> creeperFrozenRiverBiomePredicate = (
+			biomeSelectionContext) -> biomeSelectionContext.getBiomeKey().equals(Biomes.FROZEN_RIVER);
+		Predicate<BiomeSelectionContext> creeperFrozenPeaksBiomePredicate = (
+			biomeSelectionContext) -> biomeSelectionContext.getBiomeKey().equals(Biomes.FROZEN_PEAKS);
+		Predicate<BiomeSelectionContext> creeperIceSpikesBiomePredicate = (
+			biomeSelectionContext) -> biomeSelectionContext.getBiomeKey().equals(Biomes.ICE_SPIKES);
+		Predicate<BiomeSelectionContext> creeperSnowyBeachBiomePredicate = (
+			biomeSelectionContext) -> biomeSelectionContext.getBiomeKey().equals(Biomes.SNOWY_BEACH);
+		Predicate<BiomeSelectionContext> creeperSnowyPlainsBiomePredicate = (
+			biomeSelectionContext) -> biomeSelectionContext.getBiomeKey().equals(Biomes.SNOWY_PLAINS);
+		Predicate<BiomeSelectionContext> creeperSnowyTaigaBiomePredicate = (
+			biomeSelectionContext) -> biomeSelectionContext.getBiomeKey().equals(Biomes.SNOWY_TAIGA);
+		Predicate<BiomeSelectionContext> creeperSnowySlopesBiomePredicate = (
+			biomeSelectionContext) -> biomeSelectionContext.getBiomeKey().equals(Biomes.SNOWY_SLOPES);
 
 
-		Consumer<BiomeModificationContext> entityType = (biomeModificationContext) -> {
+
+		Consumer<BiomeModificationContext> reduceCreeperSpawnWeight = (biomeModificationContext) -> {
 			MobSpawnSettings.SpawnerData creeperSpawnerData = null;
 			for(Weighted<MobSpawnSettings.SpawnerData> spawnData : biomeModificationContext.getMobSpawnSettings().getMobs(MobCategory.MONSTER)){
 				if (spawnData.value().type().equals(EntityTypes.CREEPER)){//If the selected SpawnerData is of a creeper...
@@ -373,13 +425,23 @@ public class JadisMendedProgression implements ModInitializer {
 			}
 			if(creeperSpawnerData != null){//If the SpawnerData is not null...
 				biomeModificationContext.getMobSpawnSettings().removeSpawns((mobCategory, spawnerData) -> spawnerData.type().equals(EntityTypes.CREEPER));//Remove creeper spawns
-				biomeModificationContext.getMobSpawnSettings().addSpawn(EntityTypes.CREEPER, 300, creeperSpawnerData.count());//Add creeper spawns back with double the original weight, so they spawn much more frequently.
+				biomeModificationContext.getMobSpawnSettings().addSpawn(EntityTypes.CREEPER, 50, creeperSpawnerData.count());//Add creeper spawns back with double the original weight, so they spawn much more frequently.
 				// You can find the original weights in "BiomeDefaultFeatures.java".
 			}
 		};
 
-		BiomeModifications.create(Identifier.fromNamespaceAndPath(JadisMendedProgression.MOD_ID, "lush_cave_creeper_bias"))
-			.add(ModificationPhase.REPLACEMENTS, creeperBiomeBiasPredicate, entityType);
+		BiomeModifications.create(Identifier.fromNamespaceAndPath(JadisMendedProgression.MOD_ID, "creeper_biome_weights_reduction"))
+			.add(ModificationPhase.REPLACEMENTS, creeperColdOceanBiomePredicate, reduceCreeperSpawnWeight)
+			.add(ModificationPhase.REPLACEMENTS, creeperDeepColdOceanBiomePredicate, reduceCreeperSpawnWeight)
+			.add(ModificationPhase.REPLACEMENTS, creeperDeepFrozenOceanBiomePredicate, reduceCreeperSpawnWeight)
+			.add(ModificationPhase.REPLACEMENTS, creeperFrozenOceanBiomePredicate, reduceCreeperSpawnWeight)
+			.add(ModificationPhase.REPLACEMENTS, creeperFrozenRiverBiomePredicate, reduceCreeperSpawnWeight)
+			.add(ModificationPhase.REPLACEMENTS, creeperFrozenPeaksBiomePredicate, reduceCreeperSpawnWeight)
+			.add(ModificationPhase.REPLACEMENTS, creeperIceSpikesBiomePredicate, reduceCreeperSpawnWeight)
+			.add(ModificationPhase.REPLACEMENTS, creeperSnowyBeachBiomePredicate, reduceCreeperSpawnWeight)
+			.add(ModificationPhase.REPLACEMENTS, creeperSnowyPlainsBiomePredicate, reduceCreeperSpawnWeight)
+			.add(ModificationPhase.REPLACEMENTS, creeperSnowyTaigaBiomePredicate, reduceCreeperSpawnWeight)
+			.add(ModificationPhase.REPLACEMENTS, creeperSnowySlopesBiomePredicate, reduceCreeperSpawnWeight);
 		//endregion
 
 

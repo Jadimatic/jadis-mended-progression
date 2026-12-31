@@ -27,9 +27,14 @@ public class JadisMendedFeatures {
 		RuleTest netherrackReplaceables = new BlockMatchTest(Blocks.NETHERRACK);
 		RuleTest endStoneReplaceables = new BlockMatchTest(Blocks.END_STONE);
 
-		context.register(OVERWORLD_TIN_ORE_KEY, new OreFeature(
+		/*context.register(OVERWORLD_TIN_ORE_KEY, new OreFeature(
 			List.of(BlockReplacement.replace(stoneReplaceables, JadisMendedBlocks.TIN_ORE.defaultBlockState()),
 			BlockReplacement.replace(deepslateReplaceables, JadisMendedBlocks.DEEPSLATE_TIN_ORE.defaultBlockState())), 60));
+		*/
+
+		context.register(OVERWORLD_TIN_ORE_KEY, new AirExposedOreFeature(List.of(BlockReplacement.replace(stoneReplaceables, JadisMendedBlocks.TIN_ORE.defaultBlockState()),
+			BlockReplacement.replace(deepslateReplaceables, JadisMendedBlocks.DEEPSLATE_TIN_ORE.defaultBlockState())), 60, 1));
+
 	}
 
 

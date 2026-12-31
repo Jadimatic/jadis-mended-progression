@@ -38,6 +38,25 @@ public class JadisMendedItems {
 		properties -> new Item(properties.spear(JadisMendedToolMaterials.BRONZE_TOOL_MATERIAL, 0.9F, 0.88F,
 			0.5F, 3.5F, 11.5F, 7.5F, 5.1F, 11.8F, 4.6F)));
 
+	public static final Item STEEL_PICKAXE = registerItem("steel_pickaxe",
+		properties -> new Item(properties.pickaxe(JadisMendedToolMaterials.STEEL_TOOL_MATERIAL, 1.0F, -2.8F)));
+	public static final Item STEEL_SHOVEL = registerItem("steel_shovel",
+		properties -> new Item(properties.shovel(JadisMendedToolMaterials.STEEL_TOOL_MATERIAL, 1.5F, -3.0F)));
+	public static final Item STEEL_HOE = registerItem("steel_hoe",
+		properties -> new Item(properties.hoe(JadisMendedToolMaterials.STEEL_TOOL_MATERIAL, 0.0F, -2.0F)));
+	public static final Item STEEL_AXE = registerItem("steel_axe",
+		properties -> new Item(properties.axe(JadisMendedToolMaterials.STEEL_TOOL_MATERIAL, 6.0F, -3.2F)));
+	public static final Item STEEL_SWORD = registerItem("steel_sword",
+		properties -> new Item(properties.sword(JadisMendedToolMaterials.STEEL_TOOL_MATERIAL, 3.0F, -2.4F)));
+	public static final Item STEEL_SPEAR = registerItem("steel_spear",//Fix the values here later, this is complicated.
+		properties -> new Item(properties.spear(JadisMendedToolMaterials.STEEL_TOOL_MATERIAL, 1.10F, 1.13F,
+			0.3F, 2.0F, 9.5F, 6.0F, 5.1F, 9.37F, 4.6F)));
+
+
+
+
+
+
 	public static ResourceKey<Item> getResourceKey(Item item){return BuiltInRegistries.ITEM.getResourceKey(item).get();}
 
     /** Registers items under this mod's namespace with an assigned name and properties. */
@@ -62,16 +81,24 @@ public class JadisMendedItems {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(output -> {
 
 			output.insertAfter(Items.COPPER_SWORD, BRONZE_SWORD);
+			output.insertAfter(Items.DIAMOND_SWORD, STEEL_SWORD);
 			output.insertAfter(Items.COPPER_SPEAR, BRONZE_SPEAR);
+			output.insertAfter(Items.DIAMOND_SPEAR, STEEL_SPEAR);
 			output.insertAfter(Items.COPPER_AXE, BRONZE_AXE);
+			output.insertAfter(Items.DIAMOND_AXE, STEEL_AXE);
 		});
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> {
 
 			output.insertAfter(Items.COPPER_HOE, BRONZE_SHOVEL);
-			output.insertAfter(JadisMendedItems.BRONZE_SHOVEL, BRONZE_PICKAXE);
-			output.insertAfter(JadisMendedItems.BRONZE_PICKAXE, BRONZE_AXE);
-			output.insertAfter(JadisMendedItems.BRONZE_AXE, BRONZE_HOE);
+			output.insertAfter(BRONZE_SHOVEL, BRONZE_PICKAXE);
+			output.insertAfter(BRONZE_PICKAXE, BRONZE_AXE);
+			output.insertAfter(BRONZE_AXE, BRONZE_HOE);
+			output.insertAfter(Items.DIAMOND_HOE, STEEL_SHOVEL);
+			output.insertAfter(STEEL_SHOVEL, STEEL_PICKAXE);
+			output.insertAfter(STEEL_PICKAXE, STEEL_AXE);
+			output.insertAfter(STEEL_AXE, STEEL_HOE);
+
 		});
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output -> {

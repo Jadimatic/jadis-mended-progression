@@ -48,11 +48,14 @@ public class JadisMendedBlockTagsProvider extends FabricTagsProvider.BlockTagsPr
 			.add(JadisMendedBlockItemIds.CUT_IRON_SLAB.block())
 			.add(JadisMendedBlockItemIds.CHISELED_IRON.block());
 
+		builder(JadisMendedTags.Blocks.NEEDS_STEEL_TOOL)
+			.add(BlockItemIds.ANCIENT_DEBRIS)
+			.add(BlockItemIds.NETHERITE_BLOCK);
 
 		//builder(BlockTags.INCORRECT_FOR_WOODEN_TOOL).addTag(JadisMendedTags.Blocks.NEEDS_BRONZE_TOOL);//Should make wooden tools invalid for blocks in the NEEDS_BRONZE_TOOL tag.
 		builder(BlockTags.INCORRECT_FOR_STONE_TOOL).addTag(JadisMendedTags.Blocks.NEEDS_BRONZE_TOOL);//Should make stone tools invalid for blocks in the NEEDS_BRONZE_TOOL tag.
 		builder(BlockTags.INCORRECT_FOR_COPPER_TOOL).addTag(JadisMendedTags.Blocks.NEEDS_BRONZE_TOOL);//Should make copper tools invalid for blocks in the NEEDS_BRONZE_TOOL tag.
-
+		builder(BlockTags.INCORRECT_FOR_DIAMOND_TOOL).addTag(JadisMendedTags.Blocks.NEEDS_STEEL_TOOL);
 
 		//builder(BlockTags.NEEDS_STONE_TOOL)
 

@@ -15,6 +15,15 @@ public class JadisMendedToolMaterials {
 		JadisMendedTags.Items.REPAIRS_BRONZE_GEAR // repair items
 	);
 
+	public static final ToolMaterial STEEL_TOOL_MATERIAL = new ToolMaterial(
+		JadisMendedTags.Blocks.INCORRECT_FOR_STEEL_TOOL, // incorrect blocks for drops
+		455, // durability
+		13.0F, // speed
+		3.5F, // attack damage bonus
+		22, // enchantment value
+		JadisMendedTags.Items.REPAIRS_STEEL_GEAR // repair items
+	);
+
 
 
 
